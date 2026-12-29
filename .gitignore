@@ -3,3 +3,7 @@ node_modules/
 .venv/
 .env
 .claude/settings.local.json
+dist/
+src/generated/
+test-results/
+playwright-report/

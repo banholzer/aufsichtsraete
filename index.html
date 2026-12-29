@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Eine Firma wählen und sehen, wo ihre Aufsichtsratsmitglieder überall sitzen." />
+    <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Wer sitzt wo? Aufsichtsräte im Netz</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header id="kopf">
+      <h1>Wer sitzt wo?</h1>
+      <div id="suche">
+        <input id="suchfeld" type="search" role="combobox" aria-expanded="false" aria-controls="treffer" aria-autocomplete="list"
+          aria-label="Firma oder Person suchen" placeholder="Firma oder Person" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        <ul id="treffer" role="listbox" aria-label="Treffer" hidden></ul>
+      </div>
+      <nav id="firmen" aria-label="Firma im Fokus"></nav>
+    </header>
+    <main id="buehne">
+      <div id="netz" role="img" aria-label="Bewegliches Netz der Verbindungen. Dieselben Angaben stehen als Text daneben."></div>
+      <div id="werkzeug">
+        <label class="schalter"><input type="checkbox" id="intern" /><span>Konzerninterne Sitze</span></label>
+        <button type="button" id="einpassen">Alles zeigen</button>
+      </div>
+      <ul id="legende" aria-label="Zeichenerklärung">
+        <li><i class="punkt voll"></i>Gremium erfasst</li>
+        <li><i class="punkt teil"></i>nur teilweise bekannt</li>
+        <li><i class="punkt organisation"></i>Gewerkschaft, Verband u. a.</li>
+        <li><i class="punkt person"></i>Person</li>
+        <li><i class="strich"></i>Sitz</li>
+        <li><i class="strich dick"></i>Vorsitz</li>
+        <li><i class="strich beruf"></i>Hauptberuf</li>
+      </ul>
+    </main>
+    <aside id="tafel" aria-label="Einzelheiten">
+      <button type="button" id="griff" aria-label="Einzelheiten auf- oder zuklappen"></button>
+      <div id="inhalt" aria-live="polite"></div>
+      <footer><button type="button" id="ueber-auf">Über die Daten</button> <a href="https://www.patrick-banholzer.de/impressum/">Impressum</a></footer>
+    </aside>
+    <dialog id="ueber" aria-labelledby="ueber-titel"></dialog>
+  </body>
+</html>

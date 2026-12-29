@@ -1,0 +1,68 @@
+firma: siemens
+groesse: 20
+quellen:
+  mandate:
+    titel: Siemens, Annual Financial Report 2026 (englisch), Note 29
+    url: https://assets.new.siemens.com/siemens/assets/api/uuid:314c9563-af4a-46dd-9a40-542ee9913955/Annual-Financial-Report-FY2026.pdf
+    seite: 245
+    stand: 2026-09
+    abgerufen: 2026-12-29
+  mitglieder:
+    titel: Siemens, Mitglieder des Aufsichtsrats
+    url: https://www.siemens.com/de-de/company/leadership/supervisory-board/
+    stand: 2026-12
+    abgerufen: 2026-12-29
+mitglieder:
+  - { id: jim-hagemann-snabe, name: Jim Hagemann Snabe, rolle: vorsitz, seite: anteilseigner, seit: 2013-10-01,
+      beruf: { text: Vorsitzender des Aufsichtsrats der Siemens AG },
+      mandate: [{ org: bloom-energy }, { org: temasek }, { org: urban-partners, rolle: stellvertretung }] }
+  - { id: juergen-kerner, name: Jürgen Kerner, rolle: stellvertretung, seite: arbeitnehmer, seit: 2012-01-25,
+      beruf: { text: Zweiter Vorsitzender der IG Metall, org: ig-metall },
+      mandate: [{ org: man-truck-bus, rolle: stellvertretung }, { org: siemens-energy }, { org: siemens-energy-management }, { org: thyssenkrupp, rolle: stellvertretung }, { org: traton, rolle: stellvertretung }] }
+  - { id: werner-brandt, name: Werner Brandt, titel: Dr., rolle: stellvertretung, seite: anteilseigner, seit: 2018-01-31,
+      beruf: { text: Weiterer stellvertretender Vorsitzender des Aufsichtsrats der Siemens AG } }
+  - { id: tobias-baeumler, name: Tobias Bäumler, seite: arbeitnehmer, seit: 2020-10-16,
+      beruf: { text: Vorsitzender des Gesamtbetriebsrats der Siemens AG } }
+  - { id: regina-dugan, name: Regina E. Dugan, titel: Dr., seite: anteilseigner, seit: 2023-02-09,
+      beruf: { text: Vorstandsvorsitzende der Wellcome Leap Inc., org: wellcome-leap },
+      mandate: [{ org: hpe }] }
+  - { id: andrea-fehrmann, name: Andrea Fehrmann, titel: Dr., seite: arbeitnehmer, seit: 2018-01-31,
+      beruf: { text: "Gewerkschaftssekretärin, IG Metall Bezirksleitung Bayern", org: ig-metall },
+      mandate: [{ org: siemens-energy }, { org: siemens-energy-management }, { org: siemens-healthineers }] }
+  - { id: oliver-hartmann, name: Oliver Hartmann, seite: arbeitnehmer, seit: 2023-09-14,
+      beruf: { text: "Leiter Regionalreferat Erlangen/Nürnberg, Vorsitzender des Siemens-Konzernsprecherausschusses" } }
+  - { id: keryn-lee-james, name: Keryn Lee James, seite: anteilseigner, seit: 2023-02-09,
+      beruf: { text: Senior Advisor bei Bain Capital Management Europe Ltd., org: bain-capital-europe },
+      mandate: [{ org: lane-clark-peacock, rolle: vorsitz }] }
+  - { id: saskia-krausser, name: Saskia Kraußer, seite: arbeitnehmer, seit: 2025-02-25,
+      beruf: { text: Vorsitzende des Konzernbetriebsrats der Siemens AG } }
+  - { id: stefanie-lengfelder, name: Stefanie Lengfelder, seite: arbeitnehmer, seit: 2026-03-05,
+      beruf: { text: Stellvertretende Vorsitzende des Gesamtbetriebsrats der Siemens AG } }
+  - { id: christian-pfeiffer, name: Christian Pfeiffer, titel: Dr., seite: arbeitnehmer, seit: 2023-02-09,
+      beruf: { text: Innovationsmanager bei der Siemens Mobility GmbH, org: siemens-mobility },
+      mandate: [{ org: siemens-mobility }] }
+  - { id: benoit-potier, name: Benoît Potier, seite: anteilseigner, seit: 2018-01-31,
+      beruf: { text: Vorsitzender des Verwaltungsrats der L’Air Liquide S.A. },
+      mandate: [{ org: air-liquide, rolle: vorsitz }, { org: unilever }] }
+  - { id: hagen-reimer, name: Hagen Reimer, seite: arbeitnehmer, seit: 2019-01-30,
+      beruf: { text: Gewerkschaftssekretär beim Vorstand der IG Metall, org: ig-metall } }
+  - { id: kasper-rorsted, name: Kasper Rørsted, seite: anteilseigner, seit: 2021-02-03,
+      beruf: { text: Verwaltungsratsmitglied der A.P. Møller-Mærsk A/S und Lenovo Group Limited },
+      mandate: [{ org: maersk }, { org: lenovo }] }
+  - { id: ulf-mark-schneider, name: Ulf Mark Schneider, titel: Dr., seite: anteilseigner, seit: 2025-02-13,
+      beruf: { text: Verwaltungsratsmitglied der Roche Holding AG },
+      mandate: [{ org: roche }] }
+  - { id: nathalie-von-siemens, name: Nathalie von Siemens, titel: Dr., seite: anteilseigner, seit: 2015-01-27,
+      beruf: { text: "Aufsichtsratsmitglied der Siemens AG, Siemens Healthineers AG und TÜV Süd AG" },
+      mandate: [{ org: siemens-healthineers }, { org: tuev-sued }, { org: essilorluxottica }] }
+  - { id: dorothea-simon, name: Dorothea Simon, seite: arbeitnehmer, seit: 2017-10-01,
+      beruf: { text: Vorsitzende des Gesamtbetriebsrats der Siemens Healthineers AG, org: siemens-healthineers },
+      mandate: [{ org: siemens-healthineers, rolle: stellvertretung }] }
+  - { id: mimon-uhamou, name: Mimon Uhamou, seite: arbeitnehmer, seit: 2023-12-12,
+      beruf: { text: Vorsitzender des Siemens-Europabetriebsrats },
+      mandate: [{ org: sbk }] }
+  - { id: grazia-vittadini, name: Grazia Vittadini, seite: anteilseigner, seit: 2021-02-03,
+      beruf: { text: Chief Technology Officer und Mitglied des Vorstands der Deutsche Lufthansa AG, org: lufthansa },
+      mandate: [{ org: exploration-company }, { org: lufthansa-technik, rolle: vorsitz }] }
+  - { id: matthias-zachert, name: Matthias Zachert, seite: anteilseigner, seit: 2018-01-31,
+      beruf: { text: Vorstandsvorsitzender der LANXESS AG, org: lanxess } }

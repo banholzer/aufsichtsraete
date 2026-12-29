@@ -1,4 +1,57 @@
 # aufsichtsraete
 
-New project, created 2026-12-29. The purpose is not written down yet: ask the
-user in the first session and record it here, together with the ground rules.
+Webseite „Wer sitzt wo?“: Man wählt eine Firma und sieht als bewegliches Netz,
+wo ihre Aufsichtsratsmitglieder sonst noch sitzen und wo sie arbeiten, ohne
+Begrenzung auf den DAX. Anstoß war https://aufsichtsrat.levib.dev, das nur
+Verbindungen zwischen DAX-Firmen zeigt.
+
+Ziel: GitHub Pages aus dem öffentlichen Repo `banholzer/aufsichtsraete` unter
+`aufsichtsraete.patrick-banholzer.de`. Sitzungen auf Deutsch.
+
+## Entscheidungen des Nutzers (29.12.2026)
+
+- Modernes, bewegliches Layout. Keine starre Darstellung, keine Fahrplan-Optik.
+- Desktop und iPhone gleichwertig.
+- Pilot: Munich Re, Siemens, Allianz, Deutsche Telekom, Mercedes-Benz.
+- Aufsichtsrat mit allen Mandaten, dazu der Hauptberuf als eigene Linienart.
+- **Nichts geht online ohne ausdrückliches OK**, auch der Datenschutztext
+  (`src/ueber.ts`, noch Entwurf) nicht. Bis dahin `noindex`.
+
+## Regeln für die Daten
+
+- Quelle sind die Pflichtangaben der Firmen (§ 285 Nr. 10 HGB) und ihre
+  Webseiten. Nichts aus der Datensammlung der Vorlage übernehmen.
+- Wer im Gremium sitzt, kommt von der Firmenwebseite, die Mandate aus dem
+  jüngsten Dokument. Berichte zeigen oft den Stand vom Jahresende, und zur
+  Hauptversammlung im Frühjahr wechselt das Gremium. Bei Widerspruch gilt die
+  neuere Quelle. Beendete Mandate kommen nicht hinein.
+- Je Person nur Name, Titel, Hauptberuf, Mandate und deren Beginn. Kein Foto,
+  Alter, Geschlecht, keine Vergütung oder Nationalität.
+- Gewerkschaftsämter stehen als Hauptberuf da, wenn die Firma sie so angibt.
+  Keine Mitgliedschaft daraus ableiten.
+- Eine neue Firma ist eine Datei in `data/companies/` plus fehlende Einträge in
+  `data/orgs.yaml`. `scripts/daten.ts` prüft Gremiumsgröße, Quellen, unbekannte
+  und doppelte Firmen und macht die Gegenprobe zwischen erfassten Firmen.
+- allianz.com lehnt automatische Abrufe ab. Nicht umgehen, der Nutzer lädt
+  solche Dokumente selbst herunter.
+
+## Aufbau
+
+Vite + TypeScript, `force-graph` (Physik von d3-force, Canvas), kein UI-Framework.
+
+| Datei | Aufgabe |
+|---|---|
+| `src/netz.ts` | Was hängt zusammen, was ist sichtbar (`sicht`) |
+| `src/physik.ts` | Kräfte, Schweben, Anpassung an Hoch- und Querformat |
+| `src/graph.ts` | Lebenslauf der Knoten, Kamera, Hervorheben, Ruhepause |
+| `src/zeichnen.ts` | Blasen, Fäden, Namen ohne Überlappung |
+| `src/tafel.ts`, `src/suche.ts` | Text neben dem Netz, Suche |
+| `src/main.ts` | Zustand und Adresse (`?firma=…&wahl=…&intern=1`) |
+
+## Befehle
+
+```bash
+npm run build && npm run preview -- --host 0.0.0.0
+npm test          # Datenprüfungen und Typen
+npm run e2e       # Playwright, Desktop und iPhone, braucht vorher den Build
+```

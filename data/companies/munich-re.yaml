@@ -1,0 +1,66 @@
+firma: munich-re
+groesse: 20
+quellen:
+  mandate:
+    titel: Munich Re, Mandate des Aufsichtsrats
+    url: https://www.munichre.com/de/unternehmen/ueber-munich-re/aufsichtsrat/mandate.html
+    stand: 2026-08
+    abgerufen: 2026-12-29
+  mitglieder:
+    titel: Munich Re, Mitglieder des Aufsichtsrats
+    url: https://www.munichre.com/de/unternehmen/ueber-munich-re/aufsichtsrat/mitglieder.html
+    stand: 2026-06
+    abgerufen: 2026-12-29
+# Die Seite (Anteilseigner, Arbeitnehmer) steht im Annual Report 2025, S. 204 f.
+# Sebastian Sick folgt auf Matthias Beier (Arbeitnehmer), Frédéric de Courtois auf Clement B. Booth.
+mitglieder:
+  - { id: nikolaus-von-bomhard, name: Nikolaus von Bomhard, titel: Dr., rolle: vorsitz, seite: anteilseigner, seit: 2019-04-30,
+      beruf: { text: Vorsitzender des Aufsichtsrats der Münchener Rück AG } }
+  - { id: anne-horstmann, name: Anne Horstmann, titel: Dr., rolle: stellvertretung, seite: arbeitnehmer, seit: 2014-04-30,
+      beruf: { text: Mitarbeiterin der ERGO Group AG, org: ergo },
+      mandate: [{ org: ergo }] }
+  - { id: roland-busch, name: Roland Busch, titel: Dr., seite: anteilseigner, seit: 2024-04-25,
+      beruf: { text: Vorsitzender des Vorstands der Siemens AG, org: siemens },
+      mandate: [{ org: siemens-healthineers }, { org: siemens-mobility, rolle: vorsitz }] }
+  - { id: frederic-de-courtois, name: Frédéric de Courtois, seite: anteilseigner, seit: 2026-04-29,
+      beruf: { text: Präsident von Insurance Europe, org: insurance-europe },
+      mandate: [{ org: banco-bpm }] }
+  - { id: grzegorz-czlowiekowski, name: Grzegorz Czlowiekowski, seite: arbeitnehmer, seit: 2024-04-25,
+      beruf: { text: "Team Leader Interne Revisionsabteilung, ERGO Hestia Polen", org: ergo-hestia } }
+  - { id: martina-grundler, name: Martina Grundler, seite: arbeitnehmer, seit: 2024-04-25,
+      beruf: { text: "Gewerkschaftssekretärin ver.di Bundesverwaltung, Bundesfachgruppe Versicherungen", org: verdi },
+      mandate: [{ org: ergo }] }
+  - { id: julia-jaekel, name: Julia Jäkel, seite: anteilseigner, seit: 2024-04-25,
+      beruf: { text: Mitglied des Aufsichtsrats der Verlagsgruppe Georg von Holtzbrinck },
+      mandate: [{ org: uke }, { org: holtzbrinck }, { org: dpa }] }
+  - { id: renata-jungo-bruengger, name: Renata Jungo Brüngger, seite: anteilseigner, seit: 2017-01-03,
+      beruf: { text: Mitglied des Verwaltungsrats der UBS Group AG },
+      mandate: [{ org: ubs }, { org: ubs-ag }] }
+  - { id: stefan-kaindl, name: Stefan Kaindl, seite: arbeitnehmer, seit: 2019-04-30,
+      beruf: { text: Abteilungsleiter bei der Münchener Rück AG } }
+  - { id: carinne-knoche-brouillon, name: Carinne Knoche-Brouillon, titel: Dr., seite: anteilseigner, seit: 2021-04-28,
+      beruf: { text: Mitglied des Aufsichtsrats der Münchener Rück AG },
+      mandate: [{ org: tubize }, { org: xcubebio }] }
+  - { id: gabriele-muecke, name: Gabriele Mücke, seite: arbeitnehmer, seit: 2019-04-30,
+      beruf: { text: Vorsitzende des Vorstands der Neue Assekuranz Gewerkschaft NAG (ehrenamtlich), org: nag } }
+  - { id: victoria-ossadnik, name: Victoria E. Ossadnik, titel: Prof. Dr., seite: anteilseigner, seit: 2024-04-25,
+      beruf: { text: Mitglied des Vorstands der E.ON SE, org: eon },
+      mandate: [{ org: eon-digital, rolle: vorsitz }, { org: linde }] }
+  - { id: ulrich-plottke, name: Ulrich Plottke, seite: arbeitnehmer, seit: 2014-04-30,
+      beruf: { text: Mitarbeiter der ERGO Group AG, org: ergo } }
+  - { id: sebastian-sick, name: Sebastian Sick, titel: Dr., seite: arbeitnehmer, seit: 2026-05-11,
+      beruf: { text: Referatsleiter Unternehmensrecht und Corporate Governance bei der Hans-Böckler-Stiftung, org: boeckler } }
+  - { id: carsten-spohr, name: Carsten Spohr, seite: anteilseigner, seit: 2020-04-29,
+      beruf: { text: Vorsitzender des Vorstands der Deutsche Lufthansa AG, org: lufthansa } }
+  - { id: anita-stocker-napravnik, name: Anita Stocker-Napravnik, seite: arbeitnehmer, seit: 2024-04-25,
+      beruf: { text: Consultant bei der Münchener Rück AG } }
+  - { id: susanne-terhoeven, name: Susanne Terhoeven, seite: arbeitnehmer, seit: 2024-04-25,
+      beruf: { text: Vorsitzende des Gesamtbetriebsrats der ITERGO Informationstechnologie GmbH, org: itergo } }
+  - { id: jens-juergen-vogel, name: Jens-Jürgen Vogel, seite: arbeitnehmer, seit: 2024-04-25,
+      beruf: { text: Data Protection Counsel bei der Münchener Rück AG } }
+  - { id: jens-weidmann, name: Jens Weidmann, titel: Prof. Dr., seite: anteilseigner, seit: 2024-04-25,
+      beruf: { text: Vorsitzender des Aufsichtsrats der Commerzbank AG },
+      mandate: [{ org: commerzbank, rolle: vorsitz }] }
+  - { id: maximilian-zimmerer, name: Maximilian Zimmerer, titel: Dr., seite: anteilseigner, seit: 2017-07-04,
+      beruf: { text: Mitglied des Aufsichtsrats der Münchener Rück AG },
+      mandate: [{ org: kfw-capital }] }

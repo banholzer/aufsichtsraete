@@ -1,0 +1,64 @@
+# Alle Firmen und Organisationen, je einmal. Der Schlüssel ist die Kennung.
+#
+#   name     voller Name mit Rechtsform
+#   kurz     Name in der Blase
+#   sitz     Ort, bei ausländischen Firmen das Land
+#   art      firma (Vorgabe) oder organisation (Gewerkschaft, Verband, Stiftung, öffentliche Stelle)
+#   boerse   true, wenn die Quelle die Firma als börsennotiert kennzeichnet
+#   konzern  Kennung der Mutter. Ein Sitz bei Mutter und Tochter gilt als konzernintern
+#            und ist anfangs ausgeblendet, außer die Tochter ist selbst börsennotiert.
+
+# Erfasste Firmen
+munich-re: { name: Münchener Rückversicherungs-Gesellschaft AG, kurz: Munich Re, sitz: München, boerse: true }
+siemens: { name: Siemens AG, kurz: Siemens, sitz: Berlin und München, boerse: true }
+
+# Weitere Firmen
+air-liquide: { name: L’Air Liquide S.A., kurz: Air Liquide, sitz: Frankreich, boerse: true }
+bain-capital-europe: { name: Bain Capital Management Europe Ltd., kurz: Bain Capital Europe, sitz: Großbritannien }
+banco-bpm: { name: Banco BPM S.p.A., kurz: Banco BPM, sitz: Italien, boerse: true }
+bloom-energy: { name: Bloom Energy Corporation, kurz: Bloom Energy, sitz: USA, boerse: true }
+commerzbank: { name: Commerzbank AG, kurz: Commerzbank, sitz: Frankfurt am Main, boerse: true }
+dpa: { name: dpa Deutsche Presse-Agentur GmbH, kurz: dpa, sitz: Berlin }
+eon: { name: E.ON SE, kurz: E.ON, sitz: Essen, boerse: true }
+eon-digital: { name: E.ON Digital Technology GmbH, kurz: E.ON Digital Technology, sitz: Hannover, konzern: eon }
+ergo: { name: ERGO Group AG, kurz: ERGO, sitz: Düsseldorf, konzern: munich-re }
+ergo-hestia: { name: ERGO Hestia, kurz: ERGO Hestia, sitz: Polen, konzern: munich-re }
+essilorluxottica: { name: EssilorLuxottica SA, kurz: Essilor­Luxottica, sitz: Frankreich, boerse: true }
+exploration-company: { name: The Exploration Company GmbH, kurz: The Exploration Company, sitz: Gilching }
+holtzbrinck: { name: Verlagsgruppe Georg von Holtzbrinck GmbH, kurz: Holtzbrinck, sitz: Stuttgart }
+hpe: { name: Hewlett Packard Enterprise Company, kurz: Hewlett Packard Enterprise, sitz: USA, boerse: true }
+itergo: { name: ITERGO Informationstechnologie GmbH, kurz: ITERGO, sitz: Düsseldorf, konzern: munich-re }
+kfw-capital: { name: KfW Capital GmbH & Co. KG, kurz: KfW Capital, sitz: Frankfurt am Main }
+lane-clark-peacock: { name: Lane Clark & Peacock LLP, kurz: Lane Clark & Peacock, sitz: Großbritannien }
+lanxess: { name: LANXESS AG, kurz: LANXESS, sitz: Köln, boerse: true }
+lenovo: { name: Lenovo Group Limited, kurz: Lenovo, sitz: Hongkong, boerse: true }
+linde: { name: Linde plc, kurz: Linde, sitz: Irland, boerse: true }
+lufthansa: { name: Deutsche Lufthansa AG, kurz: Lufthansa, sitz: Köln, boerse: true }
+lufthansa-technik: { name: Lufthansa Technik AG, kurz: Lufthansa Technik, sitz: Hamburg, konzern: lufthansa }
+maersk: { name: A.P. Møller-Mærsk A/S, kurz: Mærsk, sitz: Dänemark, boerse: true }
+man-truck-bus: { name: MAN Truck & Bus SE, kurz: MAN Truck & Bus, sitz: München, konzern: traton }
+roche: { name: Roche Holding AG, kurz: Roche, sitz: Schweiz, boerse: true }
+siemens-energy: { name: Siemens Energy AG, kurz: Siemens Energy, sitz: München, boerse: true }
+siemens-energy-management: { name: Siemens Energy Management GmbH, kurz: Siemens Energy Management, sitz: München, konzern: siemens-energy }
+siemens-healthineers: { name: Siemens Healthineers AG, kurz: Siemens Healthineers, sitz: München, boerse: true, konzern: siemens }
+siemens-mobility: { name: Siemens Mobility GmbH, kurz: Siemens Mobility, sitz: München, konzern: siemens }
+temasek: { name: Temasek Holdings Private Limited, kurz: Temasek, sitz: Singapur }
+thyssenkrupp: { name: thyssenkrupp AG, kurz: thyssen­krupp, sitz: Essen, boerse: true }
+traton: { name: Traton SE, kurz: Traton, sitz: München, boerse: true }
+tubize: { name: Financière de Tubize S.A., kurz: Financière de Tubize, sitz: Belgien, boerse: true }
+tuev-sued: { name: TÜV Süd AG, kurz: TÜV Süd, sitz: München }
+ubs: { name: UBS Group AG, kurz: UBS, sitz: Schweiz, boerse: true }
+ubs-ag: { name: UBS AG, kurz: UBS AG, sitz: Schweiz, konzern: ubs }
+unilever: { name: Unilever plc, kurz: Unilever, sitz: Großbritannien, boerse: true }
+urban-partners: { name: Urban Partners A/S, kurz: Urban Partners, sitz: Dänemark }
+xcubebio: { name: Xcubebio AG, kurz: Xcubebio, sitz: Schweiz }
+
+# Gewerkschaften, Verbände, Stiftungen, öffentliche Stellen
+boeckler: { name: Hans-Böckler-Stiftung, kurz: Hans-Böckler-Stiftung, sitz: Düsseldorf, art: organisation }
+ig-metall: { name: IG Metall, kurz: IG Metall, sitz: Frankfurt am Main, art: organisation }
+insurance-europe: { name: Insurance Europe, kurz: Insurance Europe, sitz: Belgien, art: organisation }
+nag: { name: Neue Assekuranz Gewerkschaft (NAG), kurz: NAG, sitz: Deutschland, art: organisation }
+sbk: { name: Siemens-Betriebskrankenkasse, kurz: Siemens-BKK, sitz: Heidenheim, art: organisation }
+uke: { name: Universitätsklinikum Hamburg-Eppendorf (UKE), kurz: UKE, sitz: Hamburg, art: organisation }
+verdi: { name: ver.di, kurz: ver.di, sitz: Berlin, art: organisation }
+wellcome-leap: { name: Wellcome Leap Inc., kurz: Wellcome Leap, sitz: USA, art: organisation }
