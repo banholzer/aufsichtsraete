@@ -1,4 +1,4 @@
-// „Über die Daten“. ENTWURF: Der Datenschutztext muss vor der Veröffentlichung freigegeben werden.
+// „Über die Daten“. Der Datenschutztext ist seit 29.12.2026 freigegeben. Änderungen daran brauchen eine neue Freigabe.
 import { erfasste } from './netz.ts'
 import { orgName } from './tafel.ts'
 

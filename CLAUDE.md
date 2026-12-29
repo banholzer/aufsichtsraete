@@ -15,8 +15,11 @@ Ziel: GitHub Pages aus dem öffentlichen Repo `banholzer/aufsichtsraete` unter
 - Desktop und iPhone gleichwertig.
 - Pilot: Munich Re, Siemens, Allianz, Deutsche Telekom, Mercedes-Benz.
 - Aufsichtsrat mit allen Mandaten, dazu der Hauptberuf als eigene Linienart.
-- **Nichts geht online ohne ausdrückliches OK**, auch der Datenschutztext
-  (`src/ueber.ts`, noch Entwurf) nicht. Bis dahin `noindex`.
+- Online seit 29.12.2026 mit Munich Re, Siemens und Mercedes-Benz. Der
+  Datenschutztext (`src/ueber.ts`) ist freigegeben, Änderungen daran brauchen
+  eine neue Freigabe. Im Pilot bleibt die Seite auf `noindex`.
+- Ein Push auf `main` stellt die Seite online (`.github/workflows/deploy.yml`:
+  erst Tests, dann Deploy). Nur mit OK des Nutzers.
 
 ## Regeln für die Daten
 
