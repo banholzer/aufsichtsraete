@@ -64,3 +64,13 @@ npm test          # Datenprüfungen und Typen
 npm run anordnen  # nach jeder Datenänderung: Startansichten neu entwirren (data/anordnungen.json)
 npm run e2e       # Playwright, Desktop und iPhone, braucht vorher den Build
 ```
+
+## Stand der Erfassung
+
+| Firma | Quelle der Mandate | Stand |
+|---|---|---|
+| Munich Re | Webseite „Mandate“ | erfasst |
+| Siemens | Annual Financial Report 2026, S. 245 | erfasst |
+| Deutsche Telekom | Annual Report 2025, ab S. 21, Besetzung von der Webseite | offen |
+| Mercedes-Benz | Jahresabschluss **der AG** 2025, S. 37–40, Besetzung von der Webseite | offen |
+| Allianz | Geschäftsbericht 2025 der Allianz SE, PDF-Seite 10 (Namen nur als Bild lesbar) | offen: Zur Hauptversammlung am 7.5.2026 wechselte ein Teil des Gremiums, die aktuelle Besetzung samt Mandaten der Neuen fehlt noch |

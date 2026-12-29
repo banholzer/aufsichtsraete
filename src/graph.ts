@@ -13,7 +13,7 @@ export type Knoten = {
   /** Größe 0…1 mit Schwung, damit neue Knoten aufspringen */
   s: number; vs: number
   hell: number; schrift: number; geht: boolean; mehr: number
-  innen?: { zeilen: string[]; groesse: number }; breite?: number
+  innen?: { zeilen: string[]; groesse: number }; breite?: number; ueber?: boolean
   x?: number; y?: number; vx?: number; vy?: number
   /** Sein Platz in der entwirrten Anordnung */
   zx?: number; zy?: number
@@ -268,7 +268,7 @@ export class Netzbild {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
     for (const k of this.knoten.values()) {
       if (k.geht || k.zx == null || (this.ziel.ids && !this.ziel.ids.has(k.id))) continue
-      const seite = k.org ? k.r + 8 : 34
+      const seite = Math.max(k.r + 8, ((k.breite ?? 5) * 12) / 2 / this.g.zoom() * (k.org && k.schrift < 0.1 ? 0 : 1))
       x0 = Math.min(x0, k.zx - seite); x1 = Math.max(x1, k.zx + seite)
       y0 = Math.min(y0, k.zy! - k.r - 8); y1 = Math.max(y1, k.zy! + k.r + 18)
     }

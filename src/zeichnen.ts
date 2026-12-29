@@ -50,8 +50,8 @@ export function passeEin(ctx: CanvasRenderingContext2D, text: string, r: number)
 }
 
 const TAU = Math.PI * 2
-/** Ab dieser Größe in Bildpunkten steht der Name in der Blase, sonst darunter. */
-const LESBAR = 7.4
+/** Ab dieser Größe in Bildpunkten steht der Name in der Blase, sonst darunter. Scharfe Bildschirme vertragen kleinere Schrift. */
+const LESBAR = devicePixelRatio >= 2 ? 6.3 : 7.4
 const kreis = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number) => {
   ctx.beginPath()
   ctx.arc(x, y, Math.max(0, r), 0, TAU)
@@ -171,9 +171,20 @@ export function maleNamen(ctx: CanvasRenderingContext2D, knoten: Knoten[], skala
     const text = k.person ? k.person.name : ohneWeich(k.org!.kurz)
     k.breite ??= ctx.measureText(text).width / gr
     const b = (k.breite * gr) / 2 + 2 / skala
-    const oben = k.y! + k.r * k.s + 3 / skala
-    const kasten: [number, number, number, number, Knoten] = [k.x! - b, oben, k.x! + b, oben + gr * 1.15, k]
-    const frei = !belegt.some((q) => q[4] !== k && q[0] < kasten[2] && q[2] > kasten[0] && q[1] < kasten[3] && q[3] > kasten[1])
+    // Der Name steht unter dem Knoten oder, wenn dort etwas im Weg ist, darüber. Er wechselt nur, wenn er muss.
+    const ort = (ueber: boolean): [number, number, number, number, Knoten] => {
+      const y = ueber ? k.y! - k.r * k.s - 3 / skala - gr * 1.15 : k.y! + k.r * k.s + 3 / skala
+      return [k.x! - b, y, k.x! + b, y + gr * 1.15, k]
+    }
+    const passt = (o: ReturnType<typeof ort>) => !belegt.some((q) => q[4] !== k && q[0] < o[2] && q[2] > o[0] && q[1] < o[3] && q[3] > o[1])
+    let kasten = ort(!!k.ueber)
+    let frei = passt(kasten)
+    if (!frei && k.schrift < 0.1 && passt(ort(!k.ueber))) {
+      k.ueber = !k.ueber
+      kasten = ort(k.ueber)
+      frei = true
+    }
+    const oben = kasten[1]
     const zeigen = (frei || w >= 200) && k.s > 0.6
     if (zeigen) belegt.push(kasten)
     k.schrift += ((zeigen ? 1 : 0) - k.schrift) * Math.min(1, dt / 130)

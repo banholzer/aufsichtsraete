@@ -3,7 +3,7 @@ import type { Punkt, Strich } from './entwirren.ts'
 import { istOrg, oid, orgs, pid, radius, roh, type Sicht } from './netz.ts'
 
 export type Format = 'quer' | 'hoch'
-export const verhaeltnis: Record<Format, number> = { quer: 1.25, hoch: 0.7 }
+export const verhaeltnis: Record<Format, number> = { quer: 1.25, hoch: 0.45 }
 export type Orte = Record<string, [number, number]>
 export type Auftrag = { punkte: Punkt[]; striche: Strich[]; verhaeltnis: number; saaten: number }
 
