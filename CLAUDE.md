@@ -15,7 +15,7 @@ Ziel: GitHub Pages aus dem öffentlichen Repo `banholzer/aufsichtsraete` unter
 - Desktop und iPhone gleichwertig.
 - Pilot: Munich Re, Siemens, Allianz, Deutsche Telekom, Mercedes-Benz.
 - Aufsichtsrat mit allen Mandaten, dazu der Hauptberuf als eigene Linienart.
-- Online seit 29.12.2026 mit Munich Re, Siemens und Mercedes-Benz. Der
+- Online seit 29.12.2026 mit den fünf Pilotfirmen. Der
   Datenschutztext (`src/ueber.ts`) ist freigegeben, Änderungen daran brauchen
   eine neue Freigabe. Im Pilot bleibt die Seite auf `noindex`.
 - Ein Push auf `main` stellt die Seite online (`.github/workflows/deploy.yml`:
@@ -36,8 +36,9 @@ Ziel: GitHub Pages aus dem öffentlichen Repo `banholzer/aufsichtsraete` unter
 - Eine neue Firma ist eine Datei in `data/companies/` plus fehlende Einträge in
   `data/orgs.yaml`. `scripts/daten.ts` prüft Gremiumsgröße, Quellen, unbekannte
   und doppelte Firmen und macht die Gegenprobe zwischen erfassten Firmen.
-- allianz.com lehnt automatische Abrufe ab. Nicht umgehen, der Nutzer lädt
-  solche Dokumente selbst herunter.
+- allianz.com lehnt einfache automatische Abrufe ab. Nicht umgehen. Die
+  Mitgliederseite wurde am 29.12.2026 auf Wunsch des Nutzers einmal in seinem
+  Chrome geöffnet. Für eine Aktualisierung wieder fragen.
 
 ## Aufbau
 
@@ -76,14 +77,4 @@ npm run e2e       # Playwright, Desktop und iPhone, braucht vorher den Build
 | Siemens | Annual Financial Report 2026, S. 245 | erfasst |
 | Deutsche Telekom | Lebensläufe auf der Webseite (neuer als der Annual Report 2025, ab S. 21: AXA und MVV sind beendet) | erfasst |
 | Mercedes-Benz | Profilseiten der Mitglieder (neuer als der Jahresabschluss der AG 2025, S. 37–40), Beginn nur als Jahr | erfasst |
-| Allianz | Geschäftsbericht 2025 der Allianz SE, PDF-Seite 10 (Namen nur als Bild lesbar), Besetzung von der Webseite (PDF des Nutzers vom 29.12.2026) | offen: Besetzung steht fest, es fehlen die Mandate der drei Neuen (Ellenbürger, Comini, Grote) |
-
-Allianz, Besetzung am 29.12.2026 (12): Jörg Schneider (Vorsitz, seit Mai 2026),
-Ralf P. Thomas und Gabriele Burkhardt-Berg (stellvertretend), Sophie Boissard,
-Stephanie Bruce, Rashmy Chatterjee, Frank Ellenbürger, Nadine Brandl, Giovanni
-Battista Comini, Lars Grote, Jean-Claude Le Goaër, Jürgen Lawrenz. Laut Webseite
-haben Schneider und Burkhardt-Berg keine weiteren Mandate.
-Beginn laut Seite „Amtszeiten“ (nur über die Websuche gelesen, noch zu prüfen):
-Burkhardt-Berg 9.5.2012, Lawrenz 1.8.2015, Boissard 3.5.2017, Le Goaër 1.8.2018,
-Chatterjee 4.5.2022, Schneider und Bruce 8.5.2024, Brandl August 2024 (Tag
-offen), Thomas 8.5.2025, Ellenbürger, Comini und Grote 7.5.2026.
+| Allianz | Profile auf der Mitgliederseite (neuer als der Geschäftsbericht 2025), Beginn nur als Monat | erfasst |

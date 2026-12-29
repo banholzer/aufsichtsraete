@@ -6,8 +6,8 @@ auf den DAX.
 
 **https://aufsichtsraete.patrick-banholzer.de**
 
-Erfasst sind bisher Deutsche Telekom, Mercedes-Benz,
-Munich Re und Siemens. Die Angaben stammen
+Erfasst sind bisher Allianz, Deutsche Telekom,
+Mercedes-Benz, Munich Re und Siemens. Die Angaben stammen
 von den Firmen selbst (Pflichtangaben nach § 285 Nr. 10 HGB und Webseiten) und
 sind von Hand übertragen. Quelle und Stand stehen auf der Seite bei jedem
 Eintrag. Fehler bitte als Issue melden.

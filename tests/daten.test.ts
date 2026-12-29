@@ -71,6 +71,8 @@ describe('Die echten Daten', () => {
     expect(hat('roland-busch', 'siemens', 'beruf')).toBe(true)
     expect(hat('timotheus-hoettges', 'telekom', 'beruf')).toBe(true)
     expect(hat('frank-appel', 'telekom', 'mandat')).toBe(true)
+    expect(hat('ralf-thomas', 'siemens-healthineers', 'mandat')).toBe(true)
+    expect(hat('nadine-brandl', 'verdi', 'beruf')).toBe(true)
     expect(hat('timotheus-hoettges', 'mercedes-benz', 'mandat')).toBe(true)
     expect(hat('jens-weidmann', 'commerzbank', 'mandat')).toBe(true)
     expect(hat('victoria-ossadnik', 'linde', 'mandat')).toBe(true)

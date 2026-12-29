@@ -1,0 +1,46 @@
+firma: allianz
+groesse: 12
+quellen:
+  mandate:
+    titel: Allianz, Profile der Aufsichtsratsmitglieder
+    url: https://www.allianz.com/de/ueber-uns/unternehmensfuehrung/aufsichtsrat/mitglieder.html
+    stand: 2026-12
+    abgerufen: 2026-12-29
+  mitglieder:
+    titel: Allianz, Mitglieder des Aufsichtsrats
+    url: https://www.allianz.com/de/ueber-uns/unternehmensfuehrung/aufsichtsrat/mitglieder.html
+    stand: 2026-12
+    abgerufen: 2026-12-29
+# Die Firma nennt den Beginn nur auf den Monat genau.
+mitglieder:
+  - { id: joerg-schneider, name: Jörg Schneider, titel: Dr., rolle: vorsitz, seite: anteilseigner, seit: 2024-05,
+      beruf: { text: Ehemaliger Chief Financial Officer der Münchener Rückversicherungs-Gesellschaft AG (Munich Re) } }
+  - { id: ralf-thomas, name: Ralf P. Thomas, titel: Prof. Dr., rolle: stellvertretung, seite: anteilseigner, seit: 2025-05,
+      beruf: { text: Ehemaliger Chief Financial Officer der Siemens AG },
+      mandate: [{ org: siemens-healthineers, rolle: vorsitz }] }
+  - { id: gabriele-burkhardt-berg, name: Gabriele Burkhardt-Berg, rolle: stellvertretung, seite: arbeitnehmer, seit: 2012-05,
+      beruf: { text: Angestellte der Allianz Versicherungs-AG, org: allianz-versicherung } }
+  - { id: sophie-boissard, name: Sophie Boissard, seite: anteilseigner, seit: 2017-05,
+      beruf: { text: Vorsitzende des Vorstands der Clariane SE, org: clariane },
+      mandate: [{ org: eiffage }] }
+  - { id: stephanie-bruce, name: Stephanie Bruce, seite: anteilseigner, seit: 2024-05,
+      beruf: { text: Ehemalige Chief Financial Officer der abrdn plc },
+      mandate: [{ org: kane-topco }, { org: true-potential }] }
+  - { id: rashmy-chatterjee, name: Rashmy Chatterjee, seite: anteilseigner, seit: 2022-05,
+      beruf: { text: Non-Executive Director der ISTARI Global Ltd., org: istari },
+      mandate: [{ org: istari-uk }, { org: sygnia, rolle: vorsitz }] }
+  - { id: frank-ellenbuerger, name: Frank Ellenbürger, titel: Dr., seite: anteilseigner, seit: 2026-05,
+      beruf: { text: Selbstständiger Wirtschaftsprüfer und Steuerberater },
+      mandate: [{ org: ms-amlin }] }
+  - { id: nadine-brandl, name: Nadine Brandl, titel: Prof. Dr., seite: arbeitnehmer, seit: 2024-08,
+      beruf: { text: "Leiterin Abteilung Recht und Rechtspolitik, ver.di Bundesverwaltung", org: verdi },
+      mandate: [{ org: deutsche-boerse }] }
+  - { id: giovanni-battista-comini, name: Giovanni Battista Comini, seite: arbeitnehmer, seit: 2026-05,
+      beruf: { text: Angestellter der Allianz S.p.A., org: allianz-italien } }
+  - { id: lars-grote, name: Lars Grote, seite: arbeitnehmer, seit: 2026-05,
+      beruf: { text: Angestellter der Allianz SE } }
+  - { id: jean-claude-le-goaer, name: Jean-Claude Le Goaër, seite: arbeitnehmer, seit: 2018-08,
+      beruf: { text: Angestellter der Allianz I.A.R.D. S.A., org: allianz-iard } }
+  - { id: juergen-lawrenz, name: Jürgen Lawrenz, seite: arbeitnehmer, seit: 2015-08,
+      beruf: { text: Angestellter der Allianz Technology SE, org: allianz-technology },
+      mandate: [{ org: allianz-technology }] }
