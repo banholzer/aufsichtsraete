@@ -5,6 +5,7 @@ import { baueNetz } from '../scripts/daten.ts'
 import { startansichten } from '../scripts/startansichten.ts'
 import { auftrag, schluessel, type Orte } from '../src/anordnung.ts'
 import { zaehle } from '../src/entwirren.ts'
+import { haupt, sicht as sichtVon } from '../src/netz.ts'
 
 const lies = (p: string) => parse(readFileSync(new URL('../data/' + p, import.meta.url), 'utf8'))
 const echte = () => ({
@@ -68,6 +69,8 @@ describe('Die echten Daten', () => {
   it('enthalten die bekannten Verbindungen', () => {
     expect(hat('roland-busch', 'munich-re', 'mandat')).toBe(true)
     expect(hat('roland-busch', 'siemens', 'beruf')).toBe(true)
+    expect(hat('timotheus-hoettges', 'telekom', 'beruf')).toBe(true)
+    expect(hat('timotheus-hoettges', 'mercedes-benz', 'mandat')).toBe(true)
     expect(hat('jens-weidmann', 'commerzbank', 'mandat')).toBe(true)
     expect(hat('victoria-ossadnik', 'linde', 'mandat')).toBe(true)
     expect(hat('grazia-vittadini', 'lufthansa', 'beruf') && hat('carsten-spohr', 'lufthansa', 'beruf')).toBe(true)
@@ -88,5 +91,15 @@ describe('Vorberechnete Anordnungen', () => {
     expect(orte, 'fehlt oder ist veraltet, bitte „npm run anordnen“').toBeDefined()
     const z = zaehle(new Map(a.punkte.map((p) => [p.id, { x: orte[p.id][0], y: orte[p.id][1], r: p.r }])), a.striche)
     expect(z.kreuzungen, name).toBeLessThanOrEqual(name.startsWith('alle') ? 4 : 1)
+  })
+})
+
+describe('Töchter mit deckungsgleichem Gremium', () => {
+  it('stehen nicht im Netz und führen zur Mutter', () => {
+    expect(haupt('mercedes-benz-ag')).toBe('mercedes-benz')
+    expect(haupt('siemens-healthineers')).toBe('siemens-healthineers')
+    const s = sichtVon(new Set(['mercedes-benz']), true)
+    expect(s.knoten.has('o:mercedes-benz-ag')).toBe(false)
+    expect(s.knoten.has('o:airbus-defence')).toBe(true)
   })
 })

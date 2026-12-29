@@ -307,7 +307,7 @@ export class Netzbild {
           k.s += k.vs * (dt / 1000)
         }
       }
-      const hell = !l || k.id === l || nah?.has(k.id) ? 1 : 0.26
+      const hell = !l || k.id === l || nah?.has(k.id) ? 1 : this.farben.blass
       k.hell += (hell - k.hell) * (ruhig.matches ? 1 : Math.min(1, dt / 140))
     }
     for (const f of this.faeden.values()) {

@@ -8,7 +8,7 @@ const rolle = z.enum(['vorsitz', 'stellvertretung', 'mitglied']).default('mitgli
 const orgSchema = z.strictObject({
   name: z.string().min(2),
   kurz: z.string().min(2),
-  sitz: z.string().min(2),
+  sitz: z.string().min(2).optional(),
   art: z.enum(['firma', 'organisation']).default('firma'),
   boerse: z.boolean().default(false),
   konzern: kennung.optional(),
@@ -35,7 +35,8 @@ const firmaSchema = z.strictObject({
       titel: z.string().optional(),
       rolle,
       seite: z.enum(['anteilseigner', 'arbeitnehmer']),
-      seit: z.iso.date(),
+      // Manche Firmen nennen nur das Jahr.
+      seit: z.union([z.iso.date(), z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'seit: JJJJ, JJJJ-MM oder JJJJ-MM-TT')]),
       quelle: z.string().default('mitglieder'),
       beruf: z.strictObject({ text: z.string().min(3), org: kennung.optional(), quelle: z.string().default('mitglieder') }),
       mandate: z.array(mandatSchema).default([]),

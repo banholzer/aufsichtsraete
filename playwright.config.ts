@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 4,
   timeout: 30_000,
   reporter: 'line',
-  use: { baseURL: 'http://localhost:4190', channel: process.env.CI ? undefined : 'chrome' },
+  use: { baseURL: 'http://localhost:4190', channel: 'chrome' },
   // --bypass-lock: Daneben darf eine Vorschau im LAN laufen, beide lesen nur dist/.
   webServer: { command: 'npx vite preview --port 4190 --strictPort --bypass-lock', url: 'http://localhost:4190', reuseExistingServer: false },
   projects: [

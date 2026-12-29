@@ -1,5 +1,5 @@
 // Die Tafel neben (am iPhone: unter) dem Netz. Sie sagt in Text, was das Netz zeigt.
-import { erfasste, istOrg, kantenVonOrg, kantenVonPerson, netz, oid, orgs, personen, pid, roh } from './netz.ts'
+import { erfasste, istOrg, kantenVonOrg, kantenVonPerson, netz, oid, orgs, personen, pid, roh, zwillingeVon } from './netz.ts'
 import type { Kante, Rolle } from './typen.ts'
 import { ohneWeich } from './zeichnen.ts'
 
@@ -13,6 +13,7 @@ export function el(name: string, attr: Record<string, string> = {}, ...kinder: K
 
 const monat = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const tag = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long', timeZone: 'UTC' })
+const seit = (d: string) => (d.length === 4 ? d : (d.length === 7 ? monat : tag).format(new Date(d)))
 export const orgName = (id: string) => ohneWeich(orgs.get(id)!.kurz)
 
 const rolleText: Record<Rolle, string> = { vorsitz: 'Vorsitz', stellvertretung: 'stellv. Vorsitz', mitglied: 'Mitglied' }
@@ -54,6 +55,7 @@ function orgTafel(id: string, nurDiese: boolean, hinweis: boolean) {
     el('p', { class: 'art' }, [o.art === 'firma' ? 'Firma' : 'Organisation', o.sitz, o.boerse && 'börsennotiert'].filter(Boolean).join(' · ')),
     el('h2', {}, o.name),
     el('p', { class: 'stand' }, stand),
+    ...zwillingeVon(id).map((t) => el('p', { class: 'stand' }, `Alle ${n} sitzen auch im Aufsichtsrat der Tochter ${orgName(t)}. Das ist im Netz nicht eingezeichnet.`)),
     hinweis && el('p', { class: 'stand' }, 'Tippe eine Blase an, um weiterzuwandern. Ein kleines Plus heißt: Hier kommen weitere Personen dazu.'),
     !nurDiese && el('button', { type: 'button', class: 'knopf', 'data-allein': id }, `Nur ${orgName(id)} zeigen`),
     el('ul', { class: 'liste' }, ...kanten.map((k) => {
@@ -73,7 +75,7 @@ function personTafel(id: string) {
     el('p', { class: 'stand' }, p.beruf),
     el('ul', { class: 'liste' }, ...kanten.map((k) => zeile(oid(k.org), orgName(k.org), [
       [was(k), k.mandat?.seite && (k.mandat.seite === 'arbeitnehmer' ? 'Arbeitnehmerseite' : 'Anteilseignerseite'), k.intern && 'konzernintern'].filter(Boolean).join(' · '),
-      k.mandat?.seit && 'seit ' + tag.format(new Date(k.mandat.seit)),
+      k.mandat?.seit && 'seit ' + seit(k.mandat.seit),
     ], punktArt(k.org)))),
     belege([p.berufQuelle, ...kanten.flatMap((k) => [k.mandat?.quelle, k.beruf?.quelle]).filter((q) => q !== undefined)]),
   )

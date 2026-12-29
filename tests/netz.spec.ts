@@ -99,13 +99,19 @@ test('Ziehen nimmt die Nachbarn mit', async ({ page }) => {
 })
 
 const stoerungen = (page: Page) => page.evaluate(() => (window as any).__netz.bild.stoerungen as { kreuzungen: number; durchBlasen: number })
-for (const [firma, erlaubt] of [['munich-re', 0], ['siemens', 1]] as const)
+for (const [firma, erlaubt] of [['munich-re', 0], ['siemens', 1], ['mercedes-benz', 0]] as const)
   test(`${firma}: höchstens ${erlaubt} Kreuzungen im bewegten Bild`, async ({ page }) => {
     await page.goto('/?firma=' + firma)
     await ruhe(page)
     const s = await stoerungen(page)
     expect(s.kreuzungen + s.durchBlasen).toBeLessThanOrEqual(erlaubt)
   })
+
+test('eine Tochter mit gleichem Gremium steht im Text und führt zur Mutter', async ({ page }) => {
+  await page.goto('/?firma=mercedes-benz-ag&intern=1')
+  await expect(page).toHaveURL(/firma=mercedes-benz&intern=1/)
+  await expect(page.locator('#inhalt')).toContainText('Alle 20 sitzen auch im Aufsichtsrat der Tochter Mercedes-Benz AG')
+})
 
 test('beim Weiterwandern bleibt es bei höchstens vier Kreuzungen', async ({ page }) => {
   await page.goto('/?firma=munich-re')

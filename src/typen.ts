@@ -4,7 +4,7 @@ export type Org = {
   id: string
   name: string
   kurz: string
-  sitz: string
+  sitz?: string
   art: 'firma' | 'organisation'
   boerse: boolean
   konzern?: string

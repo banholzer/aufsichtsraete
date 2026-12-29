@@ -1,7 +1,7 @@
 import '@fontsource-variable/hanken-grotesk'
 import './style.css'
 import { Netzbild } from './graph.ts'
-import { erfasste, gibtEs, istOrg, kantenVonOrg, kantenVonPerson, oid, orgs, pid, roh, sicht } from './netz.ts'
+import { erfasste, gibtEs, haupt, istOrg, kantenVonOrg, kantenVonPerson, oid, orgs, pid, roh, sicht } from './netz.ts'
 import { richteSucheEin } from './suche.ts'
 import { el, fuelleTafel, orgName } from './tafel.ts'
 import { SCHRIFT } from './zeichnen.ts'
@@ -16,12 +16,14 @@ let offen = new Set<string>()
 let auswahl: string | null = null
 let bild: Netzbild
 
+const knoten = (id: string) => (istOrg(id) ? oid(haupt(roh(id))) : id)
+
 function liesAdresse() {
   const q = new URLSearchParams(location.search)
-  const firmen = (q.get('firma') ?? '').split(',').filter((f) => orgs.has(f))
+  const firmen = (q.get('firma') ?? '').split(',').filter((f) => orgs.has(f)).map(haupt)
   offen = new Set(firmen.length ? firmen : ['munich-re'])
   const w = q.get('wahl')
-  auswahl = w && gibtEs(w) ? w : null
+  auswahl = w && gibtEs(w) ? knoten(w) : null
   internSchalter.checked = q.get('intern') === '1'
   if (auswahl && !aktuelleSicht().knoten.has(auswahl)) auswahl = null
 }
@@ -46,6 +48,7 @@ function male({ von = null as string | null, rahmen = true } = {}) {
 
 function waehle(id: string | null) {
   const vorher = offen.size
+  if (id) id = knoten(id)
   auswahl = id
   if (id && istOrg(id)) offen.add(roh(id))
   const gewachsen = offen.size > vorher
@@ -58,8 +61,8 @@ function waehle(id: string | null) {
 }
 
 function nur(firmen: string[], gewaehlt: string | null) {
-  offen = new Set(firmen)
-  auswahl = gewaehlt
+  offen = new Set(firmen.map(haupt))
+  auswahl = gewaehlt && knoten(gewaehlt)
   male({ von: gewaehlt })
   schreibeAdresse(true)
 }

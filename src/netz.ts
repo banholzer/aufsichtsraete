@@ -25,6 +25,19 @@ export const istOrg = (knoten: string) => knoten.startsWith('o:')
 export const roh = (knoten: string) => knoten.slice(2)
 export const gibtEs = (knoten: string) => (istOrg(knoten) ? orgs.has(roh(knoten)) : personen.has(roh(knoten)))
 
+// Töchter, in deren Aufsichtsrat genau das Gremium der erfassten Mutter sitzt (Mercedes-Benz AG).
+// Gezeichnet wären das nur lauter Doppellinien. Darum steht es in der Tafel und nicht im Netz.
+const zwilling = new Map<string, string>()
+for (const t of netz.orgs) {
+  if (!t.konzern || t.erfasst || !orgs.get(t.konzern)?.erfasst) continue
+  const dort = new Set(kantenVonOrg(t.id).map((k) => k.person))
+  const hier = kantenVonOrg(t.konzern).filter((k) => k.mandat).map((k) => k.person)
+  if (hier.length === dort.size && hier.every((p) => dort.has(p))) zwilling.set(t.id, t.konzern)
+}
+/** Führt von einer Tochter mit deckungsgleichem Gremium zur Mutter, sonst zur Firma selbst. */
+export const haupt = (org: string) => zwilling.get(org) ?? org
+export const zwillingeVon = (org: string) => [...zwilling].filter(([, m]) => m === org).map(([t]) => t)
+
 export type Sicht = { knoten: Set<string>; kanten: Kante[] }
 
 /**
@@ -32,7 +45,7 @@ export type Sicht = { knoten: Set<string>; kanten: Kante[] }
  * Konzerninterne Verbindungen fehlen, solange der Schalter aus ist, außer bei einer Firma, die selbst aufgeklappt ist.
  */
 export function sicht(offen: ReadonlySet<string>, intern: boolean): Sicht {
-  const gilt = (k: Kante) => intern || !k.intern || offen.has(k.org)
+  const gilt = (k: Kante) => !zwilling.has(k.org) && (intern || !k.intern || offen.has(k.org))
   const knoten = new Set<string>()
   const kanten = new Map<string, Kante>()
   for (const org of offen) {

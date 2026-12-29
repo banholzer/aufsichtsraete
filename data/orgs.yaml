@@ -2,7 +2,7 @@
 #
 #   name     voller Name mit Rechtsform
 #   kurz     Name in der Blase
-#   sitz     Ort, bei ausländischen Firmen das Land
+#   sitz     Ort, bei ausländischen Firmen das Land. Weglassen, wenn nicht belegt
 #   art      firma (Vorgabe) oder organisation (Gewerkschaft, Verband, Stiftung, öffentliche Stelle)
 #   boerse   true, wenn die Quelle die Firma als börsennotiert kennzeichnet
 #   konzern  Kennung der Mutter. Ein Sitz bei Mutter und Tochter gilt als konzernintern
@@ -10,14 +10,28 @@
 
 # Erfasste Firmen
 munich-re: { name: Münchener Rückversicherungs-Gesellschaft AG, kurz: Munich Re, sitz: München, boerse: true }
+mercedes-benz: { name: Mercedes-Benz Group AG, kurz: Mercedes-Benz, sitz: Stuttgart, boerse: true }
 siemens: { name: Siemens AG, kurz: Siemens, sitz: Berlin und München, boerse: true }
 
 # Weitere Firmen
+accenture: { name: Accenture plc, kurz: Accenture, sitz: Irland, boerse: true }
+adecco: { name: Adecco Personaldienstleistungen GmbH, kurz: Adecco, sitz: Düsseldorf }
+aeffe: { name: Aeffe S.p.A., kurz: Aeffe, sitz: Italien }
 air-liquide: { name: L’Air Liquide S.A., kurz: Air Liquide, sitz: Frankreich, boerse: true }
+airbus: { name: Airbus SE, kurz: Airbus, sitz: Niederlande, boerse: true }
+airbus-defence: { name: Airbus Defence and Space GmbH, kurz: Airbus Defence and Space, sitz: Taufkirchen, konzern: airbus }
+amkor: { name: "Amkor Technology, Inc.", kurz: Amkor, sitz: USA }
 bain-capital-europe: { name: Bain Capital Management Europe Ltd., kurz: Bain Capital Europe, sitz: Großbritannien }
 banco-bpm: { name: Banco BPM S.p.A., kurz: Banco BPM, sitz: Italien, boerse: true }
+bitzer: { name: BITZER SE, kurz: BITZER, sitz: Sindelfingen }
 bloom-energy: { name: Bloom Energy Corporation, kurz: Bloom Energy, sitz: USA, boerse: true }
+bosch: { name: Robert Bosch GmbH, kurz: Bosch, sitz: Stuttgart }
+castrol: { name: Castrol Ltd., kurz: Castrol, sitz: Großbritannien }
+cisco: { name: "Cisco Systems, Inc.", kurz: Cisco, sitz: USA }
+clariant: { name: Clariant AG, kurz: Clariant, sitz: Schweiz, boerse: true }
 commerzbank: { name: Commerzbank AG, kurz: Commerzbank, sitz: Frankfurt am Main, boerse: true }
+daimler-truck: { name: Daimler Truck Holding AG, kurz: Daimler Truck, sitz: Stuttgart, boerse: true }
+daimler-truck-ag: { name: Daimler Truck AG, kurz: Daimler Truck AG, sitz: Stuttgart, konzern: daimler-truck }
 dpa: { name: dpa Deutsche Presse-Agentur GmbH, kurz: dpa, sitz: Berlin }
 eon: { name: E.ON SE, kurz: E.ON, sitz: Essen, boerse: true }
 eon-digital: { name: E.ON Digital Technology GmbH, kurz: E.ON Digital Technology, sitz: Hannover, konzern: eon }
@@ -25,9 +39,11 @@ ergo: { name: ERGO Group AG, kurz: ERGO, sitz: Düsseldorf, konzern: munich-re }
 ergo-hestia: { name: ERGO Hestia, kurz: ERGO Hestia, sitz: Polen, konzern: munich-re }
 essilorluxottica: { name: EssilorLuxottica SA, kurz: Essilor­Luxottica, sitz: Frankreich, boerse: true }
 exploration-company: { name: The Exploration Company GmbH, kurz: The Exploration Company, sitz: Gilching }
+heidelberg-materials: { name: Heidelberg Materials AG, kurz: Heidelberg Materials, sitz: Heidelberg, boerse: true }
 holtzbrinck: { name: Verlagsgruppe Georg von Holtzbrinck GmbH, kurz: Holtzbrinck, sitz: Stuttgart }
 hpe: { name: Hewlett Packard Enterprise Company, kurz: Hewlett Packard Enterprise, sitz: USA, boerse: true }
 itergo: { name: ITERGO Informationstechnologie GmbH, kurz: ITERGO, sitz: Düsseldorf, konzern: munich-re }
+jessica-mccormack: { name: Jessica McCormack Ltd., kurz: Jessica McCormack, sitz: Großbritannien }
 kfw-capital: { name: KfW Capital GmbH & Co. KG, kurz: KfW Capital, sitz: Frankfurt am Main }
 lane-clark-peacock: { name: Lane Clark & Peacock LLP, kurz: Lane Clark & Peacock, sitz: Großbritannien }
 lanxess: { name: LANXESS AG, kurz: LANXESS, sitz: Köln, boerse: true }
@@ -37,11 +53,19 @@ lufthansa: { name: Deutsche Lufthansa AG, kurz: Lufthansa, sitz: Köln, boerse: 
 lufthansa-technik: { name: Lufthansa Technik AG, kurz: Lufthansa Technik, sitz: Hamburg, konzern: lufthansa }
 maersk: { name: A.P. Møller-Mærsk A/S, kurz: Mærsk, sitz: Dänemark, boerse: true }
 man-truck-bus: { name: MAN Truck & Bus SE, kurz: MAN Truck & Bus, sitz: München, konzern: traton }
+mercedes-benz-ag: { name: Mercedes-Benz AG, kurz: Mercedes-Benz AG, sitz: Stuttgart, konzern: mercedes-benz }
+pankl: { name: Pankl AG, kurz: Pankl, sitz: Österreich, konzern: pierer }
+pankl-racing: { name: Pankl Racing Systems AG, kurz: Pankl Racing Systems, sitz: Österreich, konzern: pierer }
+pierer: { name: Pierer Konzerngesellschaft mbH, kurz: Pierer, sitz: Österreich }
 roche: { name: Roche Holding AG, kurz: Roche, sitz: Schweiz, boerse: true }
+scio-automation: { name: SCIO Automation GmbH, kurz: SCIO Automation, sitz: Deutschland }
 siemens-energy: { name: Siemens Energy AG, kurz: Siemens Energy, sitz: München, boerse: true }
 siemens-energy-management: { name: Siemens Energy Management GmbH, kurz: Siemens Energy Management, sitz: München, konzern: siemens-energy }
 siemens-healthineers: { name: Siemens Healthineers AG, kurz: Siemens Healthineers, sitz: München, boerse: true, konzern: siemens }
 siemens-mobility: { name: Siemens Mobility GmbH, kurz: Siemens Mobility, sitz: München, konzern: siemens }
+spring-place-one: { name: Spring Place One Ltd., kurz: Spring Place One }
+t-mobile-us: { name: "T-Mobile US, Inc.", kurz: T-Mobile US, sitz: USA, boerse: true, konzern: telekom }
+telekom: { name: Deutsche Telekom AG, kurz: Deutsche Telekom, sitz: Bonn, boerse: true }
 temasek: { name: Temasek Holdings Private Limited, kurz: Temasek, sitz: Singapur }
 thyssenkrupp: { name: thyssenkrupp AG, kurz: thyssen­krupp, sitz: Essen, boerse: true }
 traton: { name: Traton SE, kurz: Traton, sitz: München, boerse: true }
@@ -51,7 +75,11 @@ ubs: { name: UBS Group AG, kurz: UBS, sitz: Schweiz, boerse: true }
 ubs-ag: { name: UBS AG, kurz: UBS AG, sitz: Schweiz, konzern: ubs }
 unilever: { name: Unilever plc, kurz: Unilever, sitz: Großbritannien, boerse: true }
 urban-partners: { name: Urban Partners A/S, kurz: Urban Partners, sitz: Dänemark }
+vodafone: { name: Vodafone Group Plc, kurz: Vodafone, sitz: Großbritannien, boerse: true }
+workday: { name: "Workday, Inc.", kurz: Workday, sitz: USA, boerse: true }
 xcubebio: { name: Xcubebio AG, kurz: Xcubebio, sitz: Schweiz }
+zf: { name: ZF Friedrichshafen AG, kurz: ZF, sitz: Friedrichshafen }
+zintinus: { name: Zintinus GmbH, kurz: Zintinus, sitz: Berlin }
 
 # Gewerkschaften, Verbände, Stiftungen, öffentliche Stellen
 boeckler: { name: Hans-Böckler-Stiftung, kurz: Hans-Böckler-Stiftung, sitz: Düsseldorf, art: organisation }

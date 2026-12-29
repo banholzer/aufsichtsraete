@@ -15,7 +15,7 @@ export const ueberText = () => `
   <p>Firmen mit hellem Kreis sind nur über einzelne Personen bekannt. Dort sitzen noch andere, die hier fehlen.
     Eine fehlende Linie heißt also nicht, dass es keine Verbindung gibt.</p>
   <h3>Datenschutz</h3>
-  <p>Zu den gezeigten Personen stehen hier nur Name, beruflicher Hauptberuf, Mandate und deren Beginn, alles aus veröffentlichten Quellen.
+  <p>Zu den gezeigten Personen stehen hier nur Name, Titel, Hauptberuf, Mandate und deren Beginn, alles aus veröffentlichten Quellen.
     Zweck ist, die Öffentlichkeit über die Verflechtung großer Unternehmen zu informieren (Art. 6 Abs. 1 Buchst. f DSGVO).
     Gezeigte Personen können Auskunft und Berichtigung verlangen und der Darstellung widersprechen. Die Kontaktdaten stehen im
     <a href="https://www.patrick-banholzer.de/impressum/">Impressum</a>.</p>

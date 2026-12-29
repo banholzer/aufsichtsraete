@@ -4,6 +4,8 @@ import type { Faden, Knoten } from './graph.ts'
 export type Farben = {
   grund: string; tinte: string; tinte2: string; firma: string; organisation: string; person: string
   aufFirma: string; firmaZart: string; organisationZart: string; faden: string
+  /** Deckkraft: ruhende Fäden und alles, was beim Hervorheben zurücktritt */
+  fadenRuhe: number; blass: number
 }
 
 export function leseFarben(): Farben {
@@ -12,6 +14,7 @@ export function leseFarben(): Farben {
   return {
     grund: f('grund'), tinte: f('tinte'), tinte2: f('tinte2'), firma: f('firma'), organisation: f('organisation'),
     person: f('person'), aufFirma: f('auf-firma'), firmaZart: f('firma-zart'), organisationZart: f('organisation-zart'), faden: f('faden'),
+    fadenRuhe: Number(f('faden-ruhe')), blass: Number(f('blass')),
   }
 }
 
@@ -87,7 +90,7 @@ export function maleKnoten(ctx: CanvasRenderingContext2D, k: Knoten, skala: numb
     ctx.fill()
     if (!o.erfasst) {
       ctx.strokeStyle = farbe
-      ctx.lineWidth = 1.3
+      ctx.lineWidth = 1.6
       ctx.stroke()
     }
     k.innen ??= passeEin(ctx, o.kurz, k.r)
@@ -134,7 +137,7 @@ export function maleFaden(ctx: CanvasRenderingContext2D, f: Faden, skala: number
   const wach = f.wach
   const breite = f.kante.mandat?.rolle === 'vorsitz' ? 3.4 : 1.4
   ctx.save()
-  ctx.globalAlpha = Math.min(a.hell, b.hell) * da * (0.62 + 0.38 * wach)
+  ctx.globalAlpha = Math.min(a.hell, b.hell) * da * (c.fadenRuhe + (1 - c.fadenRuhe) * wach)
   ctx.strokeStyle = wach > 0.5 ? c.tinte2 : c.faden
   ctx.lineWidth = Math.max(breite + wach * 0.6, 0.8 / skala)
   if (!f.kante.mandat) ctx.setLineDash([5, 4])

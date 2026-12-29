@@ -1,0 +1,75 @@
+firma: mercedes-benz
+groesse: 20
+quellen:
+  mandate:
+    titel: Mercedes-Benz Group, Profile der Aufsichtsratsmitglieder
+    url: https://group.mercedes-benz.com/unternehmen/unternehmensfuehrung/aufsichtsrat/
+    stand: 2026-12
+    abgerufen: 2026-12-29
+  mitglieder:
+    titel: Mercedes-Benz Group, Mitglieder des Aufsichtsrats
+    url: https://group.mercedes-benz.com/unternehmen/unternehmensfuehrung/aufsichtsrat/
+    stand: 2026-12
+    abgerufen: 2026-12-29
+# Die Firma nennt nur das Jahr der ersten Wahl oder Bestellung.
+mitglieder:
+  - { id: martin-brudermueller, name: Martin Brudermüller, titel: Dr., rolle: vorsitz, seite: anteilseigner, seit: "2021",
+      beruf: { text: Vorsitzender des Aufsichtsrats der Mercedes-Benz Group AG },
+      mandate: [{ org: mercedes-benz-ag, rolle: vorsitz }, { org: accenture }, { org: bitzer, rolle: vorsitz }] }
+  - { id: ergun-luemali, name: Ergun Lümali, rolle: stellvertretung, seite: arbeitnehmer, seit: "2014",
+      beruf: { text: Vorsitzender des Konzernbetriebsrats und des Gesamtbetriebsrats der Mercedes-Benz Group AG },
+      mandate: [{ org: mercedes-benz-ag }] }
+  - { id: michael-bettag, name: Michael Bettag, seite: arbeitnehmer, seit: "2015",
+      beruf: { text: Vorsitzender des Betriebsrats der Mercedes-Benz Niederlassung Nürnberg },
+      mandate: [{ org: mercedes-benz-ag }] }
+  - { id: ben-van-beurden, name: Ben van Beurden, seite: anteilseigner, seit: "2021",
+      beruf: { text: Ehemals Vorstandsvorsitzender der Shell plc },
+      mandate: [{ org: mercedes-benz-ag }, { org: clariant, rolle: vorsitz }, { org: castrol, rolle: vorsitz }] }
+  - { id: katharina-beumelburg, name: Katharina Beumelburg, titel: Dr., seite: anteilseigner, seit: "2026",
+      beruf: { text: "Chief Sustainability & New Technologies Officer und Mitglied des Vorstands der Heidelberg Materials AG", org: heidelberg-materials },
+      mandate: [{ org: mercedes-benz-ag }] }
+  - { id: nadine-boguslawski, name: Nadine Boguslawski, seite: arbeitnehmer, seit: "2021",
+      beruf: { text: Hauptkassiererin der IG Metall, org: ig-metall },
+      mandate: [{ org: mercedes-benz-ag }, { org: bosch }] }
+  - { id: liz-centoni, name: Liz Centoni, seite: anteilseigner, seit: "2021",
+      beruf: { text: "Executive Vice President und Chief Customer Experience Officer, Cisco, Inc.", org: cisco },
+      mandate: [{ org: mercedes-benz-ag }, { org: workday }] }
+  - { id: sebastian-fay, name: Sebastian Fay, seite: arbeitnehmer, seit: "2024",
+      beruf: { text: Leiter des Funktionsbereichs Tarifpolitik und Handwerk beim IG Metall Vorstand in Frankfurt, org: ig-metall },
+      mandate: [{ org: mercedes-benz-ag }, { org: adecco }] }
+  - { id: marco-gobbetti, name: Marco Gobbetti, seite: anteilseigner, seit: "2022",
+      beruf: { text: Executive Administrator bei Aeffe S.p.A., org: aeffe },
+      mandate: [{ org: mercedes-benz-ag }, { org: spring-place-one }, { org: jessica-mccormack }] }
+  - { id: michael-haeberle, name: Michael Häberle, seite: arbeitnehmer, seit: "2018",
+      beruf: { text: Vorsitzender des Betriebsrats des Mercedes-Benz Werks Untertürkheim },
+      mandate: [{ org: mercedes-benz-ag }] }
+  - { id: doris-hoepke, name: Doris Höpke, titel: Dr., seite: anteilseigner, seit: "2024",
+      beruf: { text: C-Suite/Senior Advisor und Mediatorin (selbstständig und in Partnerschaft mit Reckhenrich Advisors) },
+      mandate: [{ org: mercedes-benz-ag }, { org: airbus }, { org: airbus-defence }] }
+  - { id: timotheus-hoettges, name: Timotheus Höttges, seite: anteilseigner, seit: "2020",
+      beruf: { text: Vorsitzender des Vorstands der Deutschen Telekom AG, org: telekom },
+      mandate: [{ org: mercedes-benz-ag }, { org: t-mobile-us, rolle: vorsitz }] }
+  - { id: olaf-koch, name: Olaf Koch, seite: anteilseigner, seit: "2021",
+      beruf: { text: Partner und Managing Director der Zintinus GmbH, org: zintinus },
+      mandate: [{ org: mercedes-benz-ag }, { org: vodafone }] }
+  - { id: rashmi-misra, name: Rashmi Misra, titel: Dr., seite: anteilseigner, seit: "2026",
+      beruf: { text: "Executive Vice President AI, Amkor Technology, Inc.", org: amkor },
+      mandate: [{ org: mercedes-benz-ag }, { org: scio-automation }] }
+  - { id: gabriela-neher-merkel, name: Gabriela Neher-Merkel, seite: arbeitnehmer, seit: "2023",
+      beruf: { text: Betriebsrätin im Mercedes-Benz Werk Rastatt },
+      mandate: [{ org: mercedes-benz-ag }] }
+  - { id: michael-peters, name: Michael Peters, seite: arbeitnehmer, seit: "2023",
+      beruf: { text: Vorsitzender des Betriebsrats des Mercedes-Benz Werks Bremen },
+      mandate: [{ org: mercedes-benz-ag }] }
+  - { id: stefan-pierer, name: Stefan Pierer, seite: anteilseigner, seit: "2023",
+      beruf: { text: Geschäftsführer und alleiniger Gesellschafter der Pierer Konzerngesellschaft mbH, org: pierer },
+      mandate: [{ org: mercedes-benz-ag }, { org: pankl, rolle: vorsitz }, { org: pankl-racing, rolle: vorsitz }] }
+  - { id: barbara-resch, name: Barbara Resch, seite: arbeitnehmer, seit: "2025",
+      beruf: { text: IG Metall Bezirksleiterin Baden-Württemberg, org: ig-metall },
+      mandate: [{ org: mercedes-benz-ag }, { org: daimler-truck }, { org: daimler-truck-ag }, { org: zf }] }
+  - { id: pia-simon, name: Pia Simon, seite: arbeitnehmer, seit: "2024",
+      beruf: { text: "Bereichsleiterin Corporate Audit, Vorsitzende des Konzernsprecherausschusses der leitenden Angestellten der Mercedes-Benz Group" },
+      mandate: [{ org: mercedes-benz-ag }] }
+  - { id: monika-tielsch, name: Monika Tielsch, seite: arbeitnehmer, seit: "2021",
+      beruf: { text: Betriebsrätin im Mercedes-Benz Werk Sindelfingen },
+      mandate: [{ org: mercedes-benz-ag }] }
