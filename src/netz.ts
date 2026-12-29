@@ -51,3 +51,10 @@ export function sicht(offen: ReadonlySet<string>, intern: boolean): Sicht {
 
 /** Wie viele Personen einer Firma noch nicht im Bild sind. */
 export const verborgen = (org: string, s: Sicht) => kantenVonOrg(org).filter((k) => !s.knoten.has(pid(k.person))).length
+
+/** Größe eines Knotens. Steht hier, weil Bild und Anordnung dieselbe brauchen. */
+export function radius(knoten: string) {
+  const id = roh(knoten)
+  if (!istOrg(knoten)) return kantenVonPerson(id).filter((k) => !k.intern).length > 1 ? 8.5 : 5.5
+  return orgs.get(id)!.erfasst ? 46 : 29 + Math.min(12, (kantenVonOrg(id).length - 1) * 4)
+}

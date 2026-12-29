@@ -2,6 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { describe, expect, it } from 'vitest'
 import { baueNetz } from '../scripts/daten.ts'
+import { startansichten } from '../scripts/startansichten.ts'
+import { auftrag, schluessel, type Orte } from '../src/anordnung.ts'
+import { zaehle } from '../src/entwirren.ts'
 
 const lies = (p: string) => parse(readFileSync(new URL('../data/' + p, import.meta.url), 'utf8'))
 const echte = () => ({
@@ -74,5 +77,16 @@ describe('Die echten Daten', () => {
       const sitze = n.kanten.filter((k) => k.org === o.id && k.mandat)
       expect(sitze.filter((k) => k.mandat!.seite === 'arbeitnehmer').length, o.name).toBe(sitze.length / 2)
     }
+  })
+})
+
+describe('Vorberechnete Anordnungen', () => {
+  const alle: Record<string, Orte> = JSON.parse(readFileSync(new URL('../data/anordnungen.json', import.meta.url), 'utf8'))
+  it.each(startansichten().map((a) => [a.name, a] as const))('%s: vorhanden und entwirrt', (name, { sicht, format }) => {
+    const a = auftrag(sicht, format)
+    const orte = alle[schluessel(a)]
+    expect(orte, 'fehlt oder ist veraltet, bitte „npm run anordnen“').toBeDefined()
+    const z = zaehle(new Map(a.punkte.map((p) => [p.id, { x: orte[p.id][0], y: orte[p.id][1], r: p.r }])), a.striche)
+    expect(z.kreuzungen, name).toBeLessThanOrEqual(name.startsWith('alle') ? 4 : 1)
   })
 })

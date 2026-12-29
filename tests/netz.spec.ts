@@ -91,7 +91,31 @@ test('Ziehen nimmt die Nachbarn mit', async ({ page }) => {
   await page.mouse.up()
   const weg = (id: string) => Math.hypot(c[id].x - a[id].x, c[id].y - a[id].y)
   expect(weg('p:julia-jaekel')).toBeGreaterThan(120)
-  expect(weg('o:dpa')).toBeGreaterThan(25)
+  expect(weg('o:dpa')).toBeGreaterThan(50)
+  // Losgelassen schwingt alles an seinen Platz zurück.
+  await page.waitForTimeout(2500)
+  const d = await lage(page)
+  expect(Math.hypot(d['p:julia-jaekel'].x - a['p:julia-jaekel'].x, d['p:julia-jaekel'].y - a['p:julia-jaekel'].y)).toBeLessThan(12)
+})
+
+const stoerungen = (page: Page) => page.evaluate(() => (window as any).__netz.bild.stoerungen as { kreuzungen: number; durchBlasen: number })
+for (const [firma, erlaubt] of [['munich-re', 0], ['siemens', 1]] as const)
+  test(`${firma}: höchstens ${erlaubt} Kreuzungen im bewegten Bild`, async ({ page }) => {
+    await page.goto('/?firma=' + firma)
+    await ruhe(page)
+    const s = await stoerungen(page)
+    expect(s.kreuzungen + s.durchBlasen).toBeLessThanOrEqual(erlaubt)
+  })
+
+test('beim Weiterwandern bleibt es bei höchstens vier Kreuzungen', async ({ page }) => {
+  await page.goto('/?firma=munich-re')
+  await ruhe(page, 2500)
+  // Lufthansa ist nicht vorberechnet und bringt Grazia Vittadini mit.
+  await tippe(page, 'o:lufthansa')
+  await ruhe(page, 5000)
+  expect(Object.keys(await lage(page))).toContain('p:grazia-vittadini')
+  const s = await stoerungen(page)
+  expect(s.kreuzungen + s.durchBlasen).toBeLessThanOrEqual(4)
 })
 
 test('hält still, wenn das System weniger Bewegung wünscht', async ({ page }) => {

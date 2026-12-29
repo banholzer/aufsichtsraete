@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "data": "tsx scripts/build-graph.ts",
+    "anordnen": "npm run data && tsx scripts/anordnen.ts",
     "dev": "npm run data && vite",
     "build": "npm run data && tsc --noEmit && vite build",
     "preview": "vite preview",

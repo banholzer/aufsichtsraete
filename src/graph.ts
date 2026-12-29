@@ -1,7 +1,10 @@
 // Das bewegliche Netz: hält die Knoten am Leben, führt die Kamera und meldet, was angetippt wurde.
 import ForceGraph from 'force-graph'
-import { istOrg, kantenVonOrg, kantenVonPerson, oid, orgs, personen, pid, roh, verborgen, type Sicht } from './netz.ts'
-import { passeFormAn, stelleKraefteEin } from './physik.ts'
+import vorberechnet from '../data/anordnungen.json'
+import { auftrag, schluessel, type Format, type Orte } from './anordnung.ts'
+import { zaehle } from './entwirren.ts'
+import { istOrg, oid, orgs, personen, pid, radius, roh, verborgen, type Sicht } from './netz.ts'
+import { biege, stelleKraefteEin, type Zug } from './physik.ts'
 import type { Kante, Org, Person } from './typen.ts'
 import { leseFarben, maleFaden, maleKnoten, maleNamen } from './zeichnen.ts'
 
@@ -12,6 +15,8 @@ export type Knoten = {
   hell: number; schrift: number; geht: boolean; mehr: number
   innen?: { zeilen: string[]; groesse: number }; breite?: number
   x?: number; y?: number; vx?: number; vy?: number
+  /** Sein Platz in der entwirrten Anordnung */
+  zx?: number; zy?: number
 }
 export type Faden = { id: string; kante: Kante; source: string | Knoten; target: string | Knoten; wach: number; bogen: number; __controlPoints?: number[] | null }
 
@@ -28,13 +33,7 @@ const zufall = (id: string) => {
 function neuerKnoten(id: string): Knoten {
   const z = zufall(id)
   const basis = { id, phase: z * Math.PI * 2, s: ruhig.matches ? 1 : 0, vs: 0, hell: 1, schrift: 0, geht: false, mehr: 0 }
-  if (istOrg(id)) {
-    const org = orgs.get(roh(id))!
-    const n = kantenVonOrg(org.id).length
-    return { ...basis, org, r: org.erfasst ? 46 : 29 + Math.min(12, (n - 1) * 4) }
-  }
-  const person = personen.get(roh(id))!
-  return { ...basis, person, r: kantenVonPerson(person.id).filter((k) => !k.intern).length > 1 ? 8.5 : 5.5 }
+  return { ...basis, r: radius(id), ...(istOrg(id) ? { org: orgs.get(roh(id))! } : { person: personen.get(roh(id))! }) }
 }
 
 export class Netzbild {
@@ -50,6 +49,10 @@ export class Netzbild {
   private regung = performance.now()
   private schlaeft = false
   private uhr = 0
+  private sicht: Sicht | null = null
+  private format: Format | null = null
+  private rechner: Worker | null = null
+  private zug: Zug = null
   /** Höhe, die unten von der Tafel verdeckt ist (iPhone) */
   unten = 0
 
@@ -78,7 +81,11 @@ export class Netzbild {
         this.schwebt = k?.id ?? null
         this.lichtNeu()
       })
-      .onNodeDrag(() => this.halteKamera())
+      .onNodeDrag((k) => {
+        this.halteKamera()
+        if (this.zug?.knoten !== k) this.zug = { knoten: k, stufe: this.stufen(k.id) }
+      })
+      .onNodeDragEnd(() => (this.zug = null))
       .onRenderFramePost((ctx, skala) =>
         maleNamen(ctx, [...this.knoten.values()], skala, this.farben, (k) => this.wichtigkeit(k), ruhig.matches ? 1e4 : 16))
       .minZoom(0.15)
@@ -86,8 +93,8 @@ export class Netzbild {
       .autoPauseRedraw(false)
       .cooldownTime(Infinity)
       .cooldownTicks(Infinity)
-    if (ruhig.matches) this.g.warmupTicks(320).cooldownTicks(0)
-    stelleKraefteEin(this.g, ruhig.matches)
+    if (ruhig.matches) this.g.cooldownTicks(0)
+    stelleKraefteEin(this.g, ruhig.matches, () => this.zug)
     this.passeGroesseAn()
 
     new ResizeObserver(() => this.passeGroesseAn()).observe(el)
@@ -137,11 +144,13 @@ export class Netzbild {
     for (const id of this.faeden.keys()) if (!gueltig.has(id)) this.faeden.delete(id)
     for (const k of s.kanten)
       if (!this.faeden.has(k.id))
-        this.faeden.set(k.id, { id: k.id, kante: k, source: pid(k.person), target: oid(k.org), wach: 0, bogen: (zufall(k.id) - 0.5) * 0.36 })
+        this.faeden.set(k.id, { id: k.id, kante: k, source: pid(k.person), target: oid(k.org), wach: 0, bogen: 0 })
 
     if (ruhig.matches) for (const k of [...this.knoten.values()]) if (k.geht) this.knoten.delete(k.id)
     this.gibWeiter()
     this.lichtNeu()
+    this.sicht = s
+    this.ordneAn()
   }
 
   waehle(id: string | null) {
@@ -150,7 +159,7 @@ export class Netzbild {
   }
 
   /** Kamera gleitet mit, bis alles (oder die genannten Knoten) gut im Bild ist. Wer selbst zoomt oder zieht, hat Vorrang. */
-  rahme(ids: Iterable<string> | null = null, dauer = 6500) {
+  rahme(ids: Iterable<string> | null = null, dauer = 2600) {
     this.ziel = { ids: ids ? new Set(ids) : null, bis: performance.now() + dauer }
     if (ruhig.matches) requestAnimationFrame(() => this.kamera(1))
   }
@@ -164,6 +173,13 @@ export class Netzbild {
     return Object.fromEntries([...this.knoten.values()].filter((k) => !k.geht).map((k) => [k.id, { ...this.g.graph2ScreenCoords(k.x!, k.y!), r: k.r * this.g.zoom(), name: k.schrift }]))
   }
 
+  /** Kreuzungen und Linien durch Blasen, so wie sie gerade auf dem Schirm sind */
+  get stoerungen() {
+    const da = new Map([...this.knoten.values()].filter((k) => !k.geht).map((k) => [k.id, { x: k.x!, y: k.y!, r: k.r - 4 }]))
+    const { kreuzungen, durchBlasen } = zaehle(da, [...this.faeden.values()].map((f) => ({ a: pid(f.kante.person), b: oid(f.kante.org) })))
+    return { kreuzungen, durchBlasen }
+  }
+
   private gibWeiter() {
     this.g.graphData({ nodes: [...this.knoten.values()], links: [...this.faeden.values()] })
   }
@@ -172,8 +188,53 @@ export class Netzbild {
     const { clientWidth: b, clientHeight: h } = this.el
     if (!b || !h) return
     this.g.width(b).height(h)
-    passeFormAn(this.g, b, h)
-    if (this.knoten.size) this.rahme(this.ziel.ids, 900)
+    const format: Format = b >= h ? 'quer' : 'hoch'
+    const gewechselt = format !== this.format
+    this.format = format
+    if (!this.sicht) return
+    if (gewechselt) this.ordneAn()
+    this.rahme(this.ziel.ids, 900)
+  }
+
+  /** Verteilt die Plätze: aus dem Vorrat, sonst vom Hintergrundprozess, der sich mit jeder Verbesserung meldet. */
+  private ordneAn() {
+    this.rechner?.terminate()
+    this.rechner = null
+    const a = auftrag(this.sicht!, this.format!, (id) => {
+      const k = this.knoten.get(id)
+      return k?.zx == null ? undefined : { x: k.zx, y: k.zy! }
+    })
+    const fertig = (vorberechnet as unknown as Record<string, Orte>)[schluessel(a)]
+    if (fertig) return this.weisePlaetzeZu(new Map(Object.entries(fertig).map(([id, [x, y]]) => [id, { x, y }])))
+    this.rechner = new Worker(new URL('./entwirrer.worker.ts', import.meta.url), { type: 'module' })
+    this.rechner.onmessage = ({ data }) => this.weisePlaetzeZu(data)
+    this.rechner.postMessage(a)
+  }
+
+  private weisePlaetzeZu(orte: Map<string, { x: number; y: number }>) {
+    // Gespiegelt ist die Anordnung genauso gut. Genommen wird die Lage, bei der am wenigsten umspringt.
+    const weg = (sx: number, sy: number) => {
+      let s = 0
+      for (const [id, o] of orte) {
+        const k = this.knoten.get(id)
+        if (k?.zx != null) s += (o.x * sx - k.zx) ** 2 + (o.y * sy - k.zy!) ** 2
+      }
+      return s
+    }
+    const [sx, sy] = [[1, 1], [-1, 1], [1, -1], [-1, -1]].reduce((a, b) => (weg(b[0], b[1]) < weg(a[0], a[1]) ? b : a))
+    for (const [id, o] of orte) {
+      const k = this.knoten.get(id)
+      if (k) [k.zx, k.zy] = [o.x * sx, o.y * sy]
+    }
+    if (performance.now() < this.ziel.bis) this.ziel.bis = Math.max(this.ziel.bis, performance.now() + 1800)
+    if (ruhig.matches) this.rahme(this.ziel.ids)
+  }
+
+  private stufen(id: string) {
+    const m = new Map([[id, 0]])
+    for (const n of this.nachbarn.get(id) ?? []) m.set(n, 1)
+    for (const n of this.nachbarn.get(id) ?? []) for (const w of this.nachbarn.get(n) ?? []) if (!m.has(w)) m.set(w, 2)
+    return m
   }
 
   private get licht() {
@@ -206,15 +267,15 @@ export class Netzbild {
     const { clientWidth: b, clientHeight: h } = this.el
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
     for (const k of this.knoten.values()) {
-      if (k.geht || k.x == null || (this.ziel.ids && !this.ziel.ids.has(k.id))) continue
+      if (k.geht || k.zx == null || (this.ziel.ids && !this.ziel.ids.has(k.id))) continue
       const seite = k.org ? k.r + 8 : 34
-      x0 = Math.min(x0, k.x - seite); x1 = Math.max(x1, k.x + seite)
-      y0 = Math.min(y0, k.y! - k.r - 8); y1 = Math.max(y1, k.y! + k.r + 18)
+      x0 = Math.min(x0, k.zx - seite); x1 = Math.max(x1, k.zx + seite)
+      y0 = Math.min(y0, k.zy! - k.r - 8); y1 = Math.max(y1, k.zy! + k.r + 18)
     }
     if (x0 > x1) return
     const rand = b < 700 ? 14 : 44
-    // Oben liegen am iPhone die Schalter, unten am Desktop die Zeichenerklärung.
-    const oben = b < 700 ? 58 : 20
+    // Oben liegen die Schalter, unten am Desktop die Zeichenerklärung.
+    const oben = b < 700 ? 58 : 62
     const hoehe = h - this.unten - oben - (b < 700 ? 10 : 52)
     const z = Math.min((b - 2 * rand) / (x1 - x0), hoehe / (y1 - y0), b < 700 ? 1.25 : 1.5)
     const jetzt = this.g.zoom()
@@ -236,7 +297,9 @@ export class Netzbild {
       if (k.geht) {
         k.s -= dt / 220
         if (k.s <= 0) weg = !!this.knoten.delete(k.id)
-      } else if (!ruhig.matches) {
+      } else if (ruhig.matches) {
+        if (k.zx != null && this.zug?.knoten !== k) [k.x, k.y] = [k.zx, k.zy]
+      } else if (k.zx != null) {
         // Feder mit leichtem Überschwingen. Unter null wartet der Knoten noch.
         if (k.s < 0) k.s = Math.min(0, k.s + dt / 1000)
         else {
@@ -247,7 +310,10 @@ export class Netzbild {
       const hell = !l || k.id === l || nah?.has(k.id) ? 1 : 0.26
       k.hell += (hell - k.hell) * (ruhig.matches ? 1 : Math.min(1, dt / 140))
     }
-    for (const f of this.faeden.values()) f.wach += ((this.imLicht(f) ? 1 : 0) - f.wach) * Math.min(1, dt / 140)
+    for (const f of this.faeden.values()) {
+      f.wach += ((this.imLicht(f) ? 1 : 0) - f.wach) * Math.min(1, dt / 140)
+      if (!ruhig.matches) biege(f, dt)
+    }
     if (weg) this.gibWeiter()
     if (jetzt < this.ziel.bis) this.kamera(1 - Math.exp(-dt / 260))
     if (jetzt - this.regung > PAUSE_NACH) this.schlafe()

@@ -11,6 +11,7 @@ Ziel: GitHub Pages aus dem öffentlichen Repo `banholzer/aufsichtsraete` unter
 ## Entscheidungen des Nutzers (29.12.2026)
 
 - Modernes, bewegliches Layout. Keine starre Darstellung, keine Fahrplan-Optik.
+- Sich kreuzende Linien möglichst vermeiden.
 - Desktop und iPhone gleichwertig.
 - Pilot: Munich Re, Siemens, Allianz, Deutsche Telekom, Mercedes-Benz.
 - Aufsichtsrat mit allen Mandaten, dazu der Hauptberuf als eigene Linienart.
@@ -42,16 +43,24 @@ Vite + TypeScript, `force-graph` (Physik von d3-force, Canvas), kein UI-Framewor
 | Datei | Aufgabe |
 |---|---|
 | `src/netz.ts` | Was hängt zusammen, was ist sichtbar (`sicht`) |
-| `src/physik.ts` | Kräfte, Schweben, Anpassung an Hoch- und Querformat |
+| `src/entwirren.ts` | Sucht die Anordnung mit den wenigsten Kreuzungen |
+| `src/anordnung.ts` | Vorberechnete Anordnung oder Hintergrundprozess (`entwirrer.worker.ts`) |
+| `src/physik.ts` | Federn zum Platz, Mitgehen beim Ziehen, Schweben, Biegen der Fäden |
 | `src/graph.ts` | Lebenslauf der Knoten, Kamera, Hervorheben, Ruhepause |
 | `src/zeichnen.ts` | Blasen, Fäden, Namen ohne Überlappung |
 | `src/tafel.ts`, `src/suche.ts` | Text neben dem Netz, Suche |
 | `src/main.ts` | Zustand und Adresse (`?firma=…&wahl=…&intern=1`) |
+
+Kreuzungen: Die Startansichten (jede erfasste Firma, „Alle“, Hoch- und Querformat,
+mit und ohne Konzernsitze) sind vorberechnet. Beim Weiterwandern rechnet der
+Browser selbst. Die Tests zählen Kreuzungen und schlagen an, wenn eine
+Anordnung fehlt oder veraltet ist.
 
 ## Befehle
 
 ```bash
 npm run build && npm run preview -- --host 0.0.0.0
 npm test          # Datenprüfungen und Typen
+npm run anordnen  # nach jeder Datenänderung: Startansichten neu entwirren (data/anordnungen.json)
 npm run e2e       # Playwright, Desktop und iPhone, braucht vorher den Build
 ```
