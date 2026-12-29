@@ -73,4 +73,14 @@ npm run e2e       # Playwright, Desktop und iPhone, braucht vorher den Build
 | Siemens | Annual Financial Report 2026, S. 245 | erfasst |
 | Deutsche Telekom | Annual Report 2025, ab S. 21, Besetzung von der Webseite | offen |
 | Mercedes-Benz | Jahresabschluss **der AG** 2025, S. 37–40, Besetzung von der Webseite | offen |
-| Allianz | Geschäftsbericht 2025 der Allianz SE, PDF-Seite 10 (Namen nur als Bild lesbar) | offen: Zur Hauptversammlung am 7.5.2026 wechselte ein Teil des Gremiums, die aktuelle Besetzung samt Mandaten der Neuen fehlt noch |
+| Allianz | Geschäftsbericht 2025 der Allianz SE, PDF-Seite 10 (Namen nur als Bild lesbar), Besetzung von der Webseite (PDF des Nutzers vom 29.12.2026) | offen: Besetzung steht fest, es fehlen die Mandate der drei Neuen (Ellenbürger, Comini, Grote) |
+
+Allianz, Besetzung am 29.12.2026 (12): Jörg Schneider (Vorsitz, seit Mai 2026),
+Ralf P. Thomas und Gabriele Burkhardt-Berg (stellvertretend), Sophie Boissard,
+Stephanie Bruce, Rashmy Chatterjee, Frank Ellenbürger, Nadine Brandl, Giovanni
+Battista Comini, Lars Grote, Jean-Claude Le Goaër, Jürgen Lawrenz. Laut Webseite
+haben Schneider und Burkhardt-Berg keine weiteren Mandate.
+Beginn laut Seite „Amtszeiten“ (nur über die Websuche gelesen, noch zu prüfen):
+Burkhardt-Berg 9.5.2012, Lawrenz 1.8.2015, Boissard 3.5.2017, Le Goaër 1.8.2018,
+Chatterjee 4.5.2022, Schneider und Bruce 8.5.2024, Brandl August 2024 (Tag
+offen), Thomas 8.5.2025, Ellenbürger, Comini und Grote 7.5.2026.
