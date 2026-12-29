@@ -161,7 +161,7 @@ export function maleNamen(ctx: CanvasRenderingContext2D, knoten: Knoten[], skala
   })
   const reihe = knoten
     .filter((k) => k.person || (k.innen && k.innen.groesse * skala < LESBAR))
-    .map((k) => ({ k, w: wichtig(k) + k.schrift * 0.4 }))
+    .map((k) => ({ k, w: wichtig(k) + k.schrift * 0.4 + (k.org?.erfasst ? 100 : 0) }))
     .sort((a, b) => b.w - a.w)
   ctx.save()
   ctx.textAlign = 'center'
@@ -188,7 +188,8 @@ export function maleNamen(ctx: CanvasRenderingContext2D, knoten: Knoten[], skala
       frei = true
     }
     const oben = kasten[1]
-    const zeigen = (frei || w >= 200) && k.s > 0.6
+    // Die Auswahl und die erfassten Firmen haben immer einen Namen.
+    const zeigen = (frei || w >= 200 || k.org?.erfasst) && k.s > 0.6
     if (zeigen) belegt.push(kasten)
     k.schrift += ((zeigen ? 1 : 0) - k.schrift) * Math.min(1, dt / 130)
     if (k.schrift < 0.03) continue

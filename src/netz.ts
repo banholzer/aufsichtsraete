@@ -42,7 +42,8 @@ export type Sicht = { knoten: Set<string>; kanten: Kante[] }
 
 /**
  * Sichtbar sind die aufgeklappten Firmen, ihre Personen und alles, wo diese Personen sonst noch sitzen.
- * Konzerninterne Verbindungen fehlen, solange der Schalter aus ist, außer bei einer Firma, die selbst aufgeklappt ist.
+ * Konzerninterne Verbindungen fehlen, solange der Schalter aus ist, außer die Tochter ist selbst aufgeklappt
+ * oder über jemand anderen ohnehin im Bild (KfW Capital über Munich Re).
  */
 export function sicht(offen: ReadonlySet<string>, intern: boolean): Sicht {
   const gilt = (k: Kante) => !zwilling.has(k.org) && (intern || !k.intern || offen.has(k.org))
@@ -58,6 +59,10 @@ export function sicht(offen: ReadonlySet<string>, intern: boolean): Sicht {
         kanten.set(w.id, w)
       }
     }
+  }
+  for (const p of knoten) {
+    if (istOrg(p)) continue
+    for (const w of kantenVonPerson(roh(p))) if (w.intern && !zwilling.has(w.org) && knoten.has(oid(w.org))) kanten.set(w.id, w)
   }
   return { knoten, kanten: [...kanten.values()] }
 }

@@ -1,0 +1,69 @@
+firma: telekom
+groesse: 20
+quellen:
+  mandate:
+    titel: Deutsche Telekom, Lebensläufe der Aufsichtsratsmitglieder
+    url: https://www.telekom.com/de/investor-relations/unternehmensfuehrung/aufsichtsrat
+    stand: 2026-12
+    abgerufen: 2026-12-29
+  mitglieder:
+    titel: Deutsche Telekom, Mitglieder des Aufsichtsrats
+    url: https://www.telekom.com/de/investor-relations/unternehmensfuehrung/aufsichtsrat
+    stand: 2026-12
+    abgerufen: 2026-12-29
+mitglieder:
+  - { id: frank-appel, name: Frank Appel, titel: Dr., rolle: vorsitz, seite: anteilseigner, seit: 2022-04-07,
+      beruf: { text: Ehemaliger Vorstandsvorsitzender der Deutschen Post AG },
+      mandate: [{ org: fresenius-management }, { org: rwe, rolle: vorsitz }] }
+  - { id: christoph-schmitz-dethlefsen, name: Christoph Schmitz-Dethlefsen, rolle: stellvertretung, seite: arbeitnehmer, seit: 2023-11-07,
+      beruf: { text: "Mitglied des ver.di-Bundesvorstands, Bundesfachbereichsleiter Finanzdienste, Kommunikation und Technologie, Kultur, Ver- und Entsorgung", org: verdi } }
+  - { id: odysseus-chatzidis, name: Odysseus D. Chatzidis, seite: arbeitnehmer, seit: 2018-01-03,
+      beruf: { text: Vorsitzender des Europäischen Betriebsrats der Deutschen Telekom } }
+  - { id: eric-daum, name: Eric Daum, seite: arbeitnehmer, seit: 2023-11-07,
+      beruf: { text: 1. stellvertretender Vorsitzender des Konzernbetriebsrats der Deutschen Telekom AG },
+      mandate: [{ org: telekom-service }] }
+  - { id: thomas-dohmke, name: Thomas Dohmke, titel: Dr., seite: anteilseigner, seit: 2026-04-01,
+      beruf: { text: Mitgründer und Geschäftsführer der Entire Inc., org: entire },
+      mandate: [{ org: spice-ai }] }
+  - { id: rachel-empey, name: Rachel Empey, seite: anteilseigner, seit: 2025-04-09,
+      beruf: { text: "Mitglied in verschiedenen Aufsichtsräten, ehemaliges Mitglied des Vorstands der Fresenius Management SE" },
+      mandate: [{ org: bmw }, { org: zf }] }
+  - { id: constantin-greve, name: Constantin Greve, seite: arbeitnehmer, seit: 2018-11-20,
+      beruf: { text: Vorsitzender des Gesamtbetriebsrats der Deutschen Telekom AG } }
+  - { id: philipp-herzig, name: Philipp Herzig, titel: Dr., seite: anteilseigner, seit: 2026-04-01,
+      beruf: { text: Chief Technology Officer und Mitglied des erweiterten Vorstands der SAP SE, org: sap } }
+  - { id: natalie-knight, name: Natalie Knight, seite: anteilseigner, seit: 2025-04-09,
+      beruf: { text: Ehemaliges Mitglied des Vorstands der Stellantis N.V. },
+      mandate: [{ org: volvo-cars }] }
+  - { id: petra-steffi-kreusel, name: Petra Steffi Kreusel, seite: arbeitnehmer, seit: 2013-01-01,
+      beruf: { text: "Senior Vice President, Customer & Public Relations der Deutsche Telekom Geschäftskunden GmbH", org: telekom-geschaeftskunden },
+      mandate: [{ org: telekom-geschaeftskunden }] }
+  - { id: harald-krueger, name: Harald Krüger, seite: anteilseigner, seit: 2018-05-17,
+      beruf: { text: "Geschäftsführender Gesellschafter der KC&C GmbH, ehemaliger Vorsitzender des Vorstands der BMW AG", org: kcc },
+      mandate: [{ org: lufthansa }] }
+  - { id: kerstin-marx, name: Kerstin Marx, seite: arbeitnehmer, seit: 2020-05-01,
+      beruf: { text: Vorsitzende des Konzernbetriebsrats der Deutschen Telekom AG },
+      mandate: [{ org: telekom-geschaeftskunden }] }
+  - { id: reinhard-ploss, name: Reinhard Ploss, titel: Dr., seite: anteilseigner, seit: 2023-04-05,
+      beruf: { text: Vorsitzender des Aufsichtsrats der Knorr-Bremse AG },
+      mandate: [{ org: knorr-bremse, rolle: vorsitz }] }
+  - { id: stefan-ramge, name: Stefan Ramge, seite: anteilseigner, seit: 2025-01-02,
+      beruf: { text: Ministerialdirektor und Abteilungsleiter im Bundesministerium der Finanzen, org: bmf },
+      mandate: [{ org: flughafen-berlin }, { org: bundesdruckerei }, { org: telekom-deutschland }] }
+  - { id: frank-sauerland, name: Frank Sauerland, seite: arbeitnehmer, seit: 2018-11-20,
+      beruf: { text: "Bereichsleiter Tarifpolitik Grundsatz IKT, Bundesfachbereich A beim ver.di-Bundesvorstand", org: verdi },
+      mandate: [{ org: telekom-deutschland, rolle: stellvertretung }] }
+  - { id: susanne-schoettke, name: Susanne Schöttke, seite: arbeitnehmer, seit: 2022-04-07,
+      beruf: { text: Landesbezirksleiterin Nord bei ver.di, org: verdi } }
+  - { id: nicole-seelemann-wandtke, name: Nicole Seelemann-Wandtke, seite: arbeitnehmer, seit: 2018-07-05,
+      beruf: { text: Mitglied des Betriebsrats des Betriebs Privatkunden der Telekom Deutschland GmbH, org: telekom-deutschland },
+      mandate: [{ org: telekom-deutschland }] }
+  - { id: margret-suckale, name: Margret Suckale, seite: anteilseigner, seit: 2017-09-28,
+      beruf: { text: "Mitglied in verschiedenen Aufsichtsräten, ehemaliges Mitglied des Vorstands der BASF SE" },
+      mandate: [{ org: dws }, { org: heidelberg-materials }, { org: infineon }, { org: greiner }] }
+  - { id: karin-topel, name: Karin Topel, seite: arbeitnehmer, seit: 2017-07-01,
+      beruf: { text: "Vorsitzende des Betriebsrats der Deutsche Telekom Technik GmbH, Technikniederlassung Ost", org: telekom-technik },
+      mandate: [{ org: telekom-technik }] }
+  - { id: stefan-wintels, name: Stefan B. Wintels, seite: anteilseigner, seit: 2022-04-07,
+      beruf: { text: Vorsitzender des Vorstands der KfW, org: kfw },
+      mandate: [{ org: dhl }, { org: kfw-capital, rolle: vorsitz }] }

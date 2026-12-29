@@ -74,7 +74,7 @@ npm run e2e       # Playwright, Desktop und iPhone, braucht vorher den Build
 |---|---|---|
 | Munich Re | Webseite „Mandate“ | erfasst |
 | Siemens | Annual Financial Report 2026, S. 245 | erfasst |
-| Deutsche Telekom | Annual Report 2025, ab S. 21, Besetzung von der Webseite | offen |
+| Deutsche Telekom | Lebensläufe auf der Webseite (neuer als der Annual Report 2025, ab S. 21: AXA und MVV sind beendet) | erfasst |
 | Mercedes-Benz | Profilseiten der Mitglieder (neuer als der Jahresabschluss der AG 2025, S. 37–40), Beginn nur als Jahr | erfasst |
 | Allianz | Geschäftsbericht 2025 der Allianz SE, PDF-Seite 10 (Namen nur als Bild lesbar), Besetzung von der Webseite (PDF des Nutzers vom 29.12.2026) | offen: Besetzung steht fest, es fehlen die Mandate der drei Neuen (Ellenbürger, Comini, Grote) |
 

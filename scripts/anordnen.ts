@@ -11,7 +11,7 @@ const datei = new URL('../data/anordnungen.json', import.meta.url)
 const SEKUNDEN = 40
 
 /** Bei „Alle“ sind die meisten Linien im Spiel. Dort suchen mehrere Prozesse mit verschiedenen Startwerten. */
-const teile = (name: string) => (name.startsWith('alle') ? 3 : 1)
+const teile = (name: string) => (name.startsWith('alle') ? 6 : 1)
 
 if (process.argv[2]) {
   const { sicht, format } = startansichten().find((a) => a.name === process.argv[2])!

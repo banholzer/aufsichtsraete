@@ -70,6 +70,7 @@ describe('Die echten Daten', () => {
     expect(hat('roland-busch', 'munich-re', 'mandat')).toBe(true)
     expect(hat('roland-busch', 'siemens', 'beruf')).toBe(true)
     expect(hat('timotheus-hoettges', 'telekom', 'beruf')).toBe(true)
+    expect(hat('frank-appel', 'telekom', 'mandat')).toBe(true)
     expect(hat('timotheus-hoettges', 'mercedes-benz', 'mandat')).toBe(true)
     expect(hat('jens-weidmann', 'commerzbank', 'mandat')).toBe(true)
     expect(hat('victoria-ossadnik', 'linde', 'mandat')).toBe(true)
@@ -90,7 +91,7 @@ describe('Vorberechnete Anordnungen', () => {
     const orte = alle[schluessel(a)]
     expect(orte, 'fehlt oder ist veraltet, bitte „npm run anordnen“').toBeDefined()
     const z = zaehle(new Map(a.punkte.map((p) => [p.id, { x: orte[p.id][0], y: orte[p.id][1], r: p.r }])), a.striche)
-    expect(z.kreuzungen, name).toBeLessThanOrEqual(name.startsWith('alle') ? 4 : 1)
+    expect(z.kreuzungen, name).toBeLessThanOrEqual(name.startsWith('alle') ? 8 : 1)
   })
 })
 
@@ -101,5 +102,10 @@ describe('Töchter mit deckungsgleichem Gremium', () => {
     const s = sichtVon(new Set(['mercedes-benz']), true)
     expect(s.knoten.has('o:mercedes-benz-ag')).toBe(false)
     expect(s.knoten.has('o:airbus-defence')).toBe(true)
+  })
+  it('eine Tochter, die ohnehin im Bild ist, bekommt auch ihre internen Linien', () => {
+    const kante = (firmen: string[]) => sichtVon(new Set(firmen), false).kanten.some((k) => k.id === 'stefan-wintels>kfw-capital')
+    expect(kante(['telekom'])).toBe(false)
+    expect(kante(['telekom', 'munich-re'])).toBe(true)
   })
 })

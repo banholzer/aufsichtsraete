@@ -99,7 +99,7 @@ test('Ziehen nimmt die Nachbarn mit', async ({ page }) => {
 })
 
 const stoerungen = (page: Page) => page.evaluate(() => (window as any).__netz.bild.stoerungen as { kreuzungen: number; durchBlasen: number })
-for (const [firma, erlaubt] of [['munich-re', 0], ['siemens', 1], ['mercedes-benz', 0]] as const)
+for (const [firma, erlaubt] of [['munich-re', 0], ['siemens', 1], ['mercedes-benz', 0], ['telekom', 0]] as const)
   test(`${firma}: höchstens ${erlaubt} Kreuzungen im bewegten Bild`, async ({ page }) => {
     await page.goto('/?firma=' + firma)
     await ruhe(page)

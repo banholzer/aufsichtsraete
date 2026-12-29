@@ -42,6 +42,8 @@ function male({ von = null as string | null, rahmen = true } = {}) {
   fuelleTafel(inhalt, auswahl, offen)
   for (const b of $('firmen').querySelectorAll('button'))
     b.setAttribute('aria-pressed', String(b.dataset.firma === 'alle' ? offen.size > 1 && erfasste.every((o) => offen.has(o.id)) : offen.size === 1 && offen.has(b.dataset.firma!)))
+  // Am iPhone läuft die Reihe aus dem Bild, die gewählte Firma soll zu sehen sein.
+  $('firmen').querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   messeTafel()
   if (rahmen) bild.rahme()
 }
@@ -114,8 +116,8 @@ $('ueber-auf').addEventListener('click', () => $<HTMLDialogElement>('ueber').sho
 $('ueber').addEventListener('click', (e) => e.target === e.currentTarget && $<HTMLDialogElement>('ueber').close())
 
 $('firmen').append(
-  ...erfasste.map((o) => el('button', { type: 'button', 'data-firma': o.id }, orgName(o.id))),
   el('button', { type: 'button', 'data-firma': 'alle' }, 'Alle'),
+  ...erfasste.map((o) => el('button', { type: 'button', 'data-firma': o.id }, orgName(o.id))),
 )
 $('firmen').addEventListener('click', (e) => {
   const f = (e.target as HTMLElement).closest<HTMLElement>('[data-firma]')?.dataset.firma
